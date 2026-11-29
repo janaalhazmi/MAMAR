@@ -12,12 +12,7 @@ function Footer() {
         </p>
       </div>
 
-      <div className="mamar-footer-links">
-        <a href="#how-mamar-works">How it works</a>
-        <Link to="/contractor-guide">Contractor Guide</Link>
-        <Link to="/register">Providers</Link>
-        <Link to="/help">Help &amp; Support</Link>
-      </div>
+  
 
       <div className="mamar-footer-bottom">
         © 2026 MAMAR. All rights reserved.
