@@ -146,10 +146,16 @@
   transition: width 0.2s ease;
 }
 
+
+.hs-page .hs-nav a {
+  font-size: 17px;
+}
+
 /* إظهار المستطيل الأصفر عند مرور الماوس */
 .hs-page .hs-nav a:hover::after {
   width: 100%;
 }
+
 
 /* .hs-nav-signin: العنصر `hs-nav-signin` ضمن واجهة هذا الدور؛ يضبط المظهر والمحاذاة وفق الخصائص المحددة. */
 .hs-nav-signin {
