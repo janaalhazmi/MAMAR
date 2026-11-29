@@ -3,7 +3,7 @@ import { getSession, logout } from "../services/auth";
 import { Link } from "react-router-dom";
 import logo from "../assets/mamar-logo.svg";
 import Button from "./Button";
-import "../styles/pages/HelpSupportPage.css"
+
 
 function Header() {
   const session = getSession();
@@ -13,6 +13,24 @@ function Header() {
       <Link to="/" className="mamar-header-logo">
         <img src={logo} alt="MAMAR Logo" />
       </Link>
+
+      {!session && (
+        <nav className="hs-nav landing-nav">
+          <a href="/#how-mamar-works">How it works</a>
+
+          <Link to="/contractor-guide">
+            Contractor Guide
+          </Link>
+
+          <Link to="/register">
+            Providers
+          </Link>
+
+          <Link to="/help">
+            Help &amp; Support
+          </Link>
+        </nav>
+      )}
 
       <div className="mamar-header-actions">
         {session ? (
@@ -35,24 +53,6 @@ function Header() {
           </>
         ) : (
           <>
-            {/* Navigation links - same style as Help & Support */}
-            <nav className="hs-nav landing-nav">
-              <a href="/#how-mamar-works">How it works</a>
-
-              <Link to="/contractor-guide">
-                Contractor Guide
-              </Link>
-
-              <Link to="/register">
-                Providers
-              </Link>
-
-              <Link to="/help">
-                Help &amp; Support
-              </Link>
-            </nav>
-
-            {/* Original buttons - unchanged */}
             <Button to="/login" variant="secondary">
               Sign in →
             </Button>
