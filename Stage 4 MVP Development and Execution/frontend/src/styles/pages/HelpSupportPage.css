@@ -68,9 +68,9 @@
 
 /* .hs-btn-light: العنصر `hs-btn-light` ضمن واجهة هذا الدور؛ يحدد الخلفية، ينسق الخط والألوان. */
 .hs-btn-light {
-  background: #d6d1bf;
-  color: #242424;
-  font-weight: 500;
+  background: #ffffff;
+  color: #344054;
+  border: 1px solid #d0d5dd;
 }
 
 /* ---------- Header ---------- */
