@@ -50,7 +50,7 @@ function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
       <Route path="/contractor-guide" element={<ContractorGuide />} />
-      <Route path="/contact-us" elemnt={<ContactUs/>} />
+      <Route path="/contact-us" element={<ContactUs />} />
       <Route path="/providers"
              element={
                <ProtectedRoute roles={["contractor"]}>

@@ -26,9 +26,9 @@ function Header() {
             Providers
           </Link>
 
-          <link to="/contact-us">
+          <Link to="/contact-us">
             Contact us
-          </link>
+          </Link>
 
           <Link to="/help">
             Help &amp; Support
