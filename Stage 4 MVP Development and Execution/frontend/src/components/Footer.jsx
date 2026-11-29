@@ -12,7 +12,6 @@ function Footer() {
         </p>
       </div>
 
-  
 
       <div className="mamar-footer-bottom">
         © 2026 MAMAR. All rights reserved.

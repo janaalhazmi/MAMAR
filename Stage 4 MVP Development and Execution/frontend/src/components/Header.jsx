@@ -26,13 +26,19 @@ function Header() {
           </>
         ) : (
           <>
-        <Button to="/login" variant="secondary">
-          Sign in →
-        </Button>
+            <div className="mamar-footer-links">
+              <a href="#how-mamar-works">How it works</a>
+              <Link to="/contractor-guide">Contractor Guide</Link>
+              <Link to="/register">Providers</Link>
+              <Link to="/help">Help &amp; Support</Link>
+            </div>
+            <Button to="/login" variant="secondary">
+              Sign in →
+            </Button>
 
-        <Button to="/register">
-          Get Started
-        </Button>
+            <Button to="/register">
+              Get Started
+            </Button>
           </>
         )}
       </div>
