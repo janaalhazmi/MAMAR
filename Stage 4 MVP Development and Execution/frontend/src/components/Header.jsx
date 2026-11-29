@@ -3,6 +3,7 @@ import { getSession, logout } from "../services/auth";
 import { Link } from "react-router-dom";
 import logo from "../assets/mamar-logo.svg";
 import Button from "./Button";
+import "../styles/pages/HelpSupportPage.css"
 
 function Header() {
   const session = getSession();
