@@ -20,8 +20,6 @@ const NAV_LINKS = [
   { label: "Home", to: ROUTES.home },
   { label: "How it works", to: ROUTES.home },
   { label: "Services", to: ROUTES.home },
-  { label: "For Contractors", to: ROUTES.home },
-  { label: "For Field Workers", to: ROUTES.home },
 ];
 
 const QUICK_HELP = [
