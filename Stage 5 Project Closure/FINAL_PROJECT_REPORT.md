@@ -354,8 +354,6 @@ Although balancing university and academy responsibilities was challenging, the 
 
 I am proud of my contributions to MAMAR and the skills I developed throughout the project.
 
-
-
 Individual Retrospective – Jana Alhazmi
 
 Team Member: Jana Alhazmi
@@ -407,6 +405,7 @@ Working on MAMAR was a valuable experience that helped me grow as a frontend dev
 Although I faced technical challenges during development, the project gave me practical experience in building a real-world application, solving frontend problems, integrating different parts of the system, and improving software quality through automated testing.
 
 I am proud of my contributions to MAMAR and the technical skills I developed throughout the project.
+
 
 *Pending the team retrospective meeting and documented feedback — Issue #85.*
 
