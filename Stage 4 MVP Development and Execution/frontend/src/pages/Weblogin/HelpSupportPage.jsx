@@ -366,6 +366,15 @@ function HelpSupportPage() {
           ))}
 
           <Link
+            to="/contractor-guide"
+            className="hs-nav-current"
+            aria-current="page"
+            onClick={() => setMenuOpen(false)}
+          >
+            Contractor Guide
+          </Link>
+
+          <Link
             to="/help"
             className="hs-nav-current"
             aria-current="page"
@@ -380,6 +389,7 @@ function HelpSupportPage() {
           >
             Contact Us
           </Link>
+
 
           {!isSignedIn && (
             <Link to={ROUTES.login} className="hs-nav-signin">
