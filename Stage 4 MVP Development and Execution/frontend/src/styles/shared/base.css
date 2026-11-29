@@ -390,7 +390,8 @@ body {
 .mamar-header .hs-nav.landing-nav a::after {
   content: "";
   position: absolute;
-  bottom: 20px;
+  top: auto;
+  bottom: 0;
   left: 0;
   width: 0;
   height: 4px;
@@ -399,7 +400,7 @@ body {
   transition: width 0.2s ease;
 }
 
-/* إظهار الخط الأصفر عند مرور الماوس */
+/* إظهار الخط أسفل الرابط عند مرور الماوس */
 .mamar-header .hs-nav.landing-nav a:hover::after {
   width: 100%;
 }
