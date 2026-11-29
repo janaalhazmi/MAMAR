@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import logo from "../../assets/mamar-logo.svg";
+import { getSession } from "../../services/auth";
 import "../../styles/pages/ContactUs.css";
 
 const teamMembers = [
@@ -41,11 +42,34 @@ function LinkedInIcon({ size = 17 }) {
 }
 
 function ContactUs() {
+  const sessionUser = getSession()?.user || null;
+  const isSignedIn = Boolean(sessionUser);
+
+  const displayName = sessionUser?.full_name?.trim() || "User";
+  const roleLabel = sessionUser?.role
+    ? String(sessionUser.role)
+        .replace(/[_-]+/g, " ")
+        .replace(/^./, (character) => character.toUpperCase())
+    : "";
+
+  const userChip = (
+    <>
+      <span className="contact-user-avatar">
+        {displayName.charAt(0).toUpperCase()}
+      </span>
+
+      <span className="contact-user-info">
+        <strong>{displayName}</strong>
+        {roleLabel && <span>{roleLabel}</span>}
+      </span>
+    </>
+  );
+
   return (
     <div className="contact-page">
       {/* Header */}
       <header className="contact-header">
-        <Link to="/" className="contact-logo">
+        <Link to="/" className="contact-logo" aria-label="MAMAR home">
           <img src={logo} alt="MAMAR" />
         </Link>
 
@@ -54,10 +78,42 @@ function ContactUs() {
           <Link to="/#how-mamar-works">How it works</Link>
           <Link to="/contractor-guide">Contractor Guide</Link>
           <Link to="/help">Help &amp; Support</Link>
-          <Link to="/contact" className="contact-nav-active">
+          <Link
+            to="/contact-us"
+            className="contact-nav-active"
+            aria-current="page"
+          >
             Contact Us
           </Link>
         </nav>
+
+        <div className="contact-header-actions">
+          {isSignedIn ? (
+            sessionUser.role === "contractor" ? (
+              <Link to="/contractor-dashboard" className="contact-user">
+                {userChip}
+              </Link>
+            ) : (
+              <div className="contact-user">{userChip}</div>
+            )
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="contact-header-button contact-header-light"
+              >
+                Sign in →
+              </Link>
+
+              <Link
+                to="/register"
+                className="contact-header-button contact-header-primary"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
+        </div>
       </header>
 
       <main>
@@ -87,11 +143,13 @@ function ContactUs() {
           <div className="contact-hero-decoration" aria-hidden="true">
             <div className="contact-decoration-card">
               <MessageCircle size={42} />
+
               <span>
                 We’re here
                 <br />
                 to connect.
               </span>
+
               <div className="contact-decoration-line" />
             </div>
           </div>
