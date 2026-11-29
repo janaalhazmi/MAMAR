@@ -354,8 +354,6 @@ Although balancing university and academy responsibilities was challenging, the 
 
 I am proud of my contributions to MAMAR and the skills I developed throughout the project.
 
-
-
 # Individual Retrospective – Jana Alhazmi
 
 **Project:** MAMAR – Temporary Traffic Control Management Platform  
