@@ -76,6 +76,7 @@
   flex: 0 0 auto;
 }
 
+/* نفس ستايل .mamar-btn */
 .weblogin-header-signin,
 .weblogin-header-start,
 .weblogin-header-dashboard {
@@ -83,37 +84,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 19px;
-  border-radius: 7px;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-sizing: border-box;
 }
 
+/* نفس ستايل .mamar-btn-secondary */
 .weblogin-header-signin {
-  color: #242424;
-  background: #fff;
-  border: 1px solid #dedede;
+  color: #344054;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
 }
 
 .weblogin-header-signin:hover {
-  border-color: #b88900;
-  color: #9b7410;
+  background: #f9fafb;
 }
 
+/* نفس ستايل .mamar-btn-primary */
 .weblogin-header-start,
 .weblogin-header-dashboard {
-  color: #fff;
-  background: #d0a32b;
-  border: 1px solid #d0a32b;
+  color: #111111;
+  background: #ffcc00;
+  border: 1px solid #ffcc00;
 }
 
 .weblogin-header-start:hover,
 .weblogin-header-dashboard:hover {
-  background: #b88900;
-  border-color: #b88900;
+  background: #f2bf00;
 }
 
 .weblogin-header-menu {
