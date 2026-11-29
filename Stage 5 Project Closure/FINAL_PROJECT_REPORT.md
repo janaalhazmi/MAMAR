@@ -160,6 +160,22 @@ Further performance, security, scalability, and broader real-world validation ar
 
 # 2. Technical Results & Lessons Learned
 
+2. Challenges I Faced - Jana Alhazmi 
+
+During the development of MAMAR, I encountered several technical challenges, particularly in frontend development, styling organization, system integration, and automated testing.
+
+One of the main challenges was managing CSS across a large application. As the project grew, shared styles and page-specific styles sometimes conflicted, causing unexpected layout changes and styling issues across different pages. I worked on organizing CSS files by page and user role to improve maintainability and reduce style conflicts.
+
+Another challenge was debugging frontend build errors. Some CSS syntax issues, such as unclosed blocks and malformed comments, caused the application build to fail. Identifying these errors required carefully reviewing the code and tracing the problems to their source.
+
+I also faced challenges when integrating frontend components with backend APIs. Some frontend features depended on API changes made by other team members, which occasionally resulted in outdated data structures, missing functions, or unexpected behavior. This made coordination and integration testing especially important.
+
+Automated testing was another challenging area. Setting up Vitest, improving test coverage, and resolving failing tests required understanding how components interacted with services and API responses. In some cases, changes to application functionality also required updating existing test mocks to match the latest API behavior.
+
+Additionally, implementing consistent authentication and session behavior across multiple pages required careful coordination between React components and the authentication logic. Ensuring that login and logout changes were reflected across browser tabs without requiring a page refresh added another layer of complexity.
+
+These challenges helped me understand that frontend development involves more than building user interfaces. It also requires careful code organization, debugging, API coordination, testing, and maintaining consistency across the entire application.
+
 ## 2.1 Technical Implementation and System Integration
 
 This section presents the technical outcomes of the MAMAR backend development, system integrations, implementation challenges, technical lessons learned, and recommendations for future improvements.
