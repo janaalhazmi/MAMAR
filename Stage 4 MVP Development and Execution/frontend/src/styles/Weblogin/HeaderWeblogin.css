@@ -222,17 +222,17 @@
   }
 }
 /* الجرس - نفس لون اللاندنق بيج */
-.weblogin-header-actions button:not(.weblogin-header-menu) {
-  background: #fdf3d6;
-  color: #e6b422;
-  border: none;
+.weblogin-header-actions *:has(> svg) {
+  background: #fdf3d6 !important;
+  border: none !important;
 }
 
-.weblogin-header-actions button:not(.weblogin-header-menu) svg {
-  color: #e6b422;
-  stroke: #e6b422;
+.weblogin-header-actions *:has(> svg):hover {
+  background: #fbe9b0 !important;
 }
 
-.weblogin-header-actions button:not(.weblogin-header-menu):hover {
-  background: #fbe9b0;
+.weblogin-header-actions svg,
+.weblogin-header-actions svg * {
+  color: #e6b422 !important;
+  stroke: #e6b422 !important;
 }
