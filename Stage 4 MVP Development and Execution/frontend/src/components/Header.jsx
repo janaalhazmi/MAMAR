@@ -1,46 +1,135 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import NotificationBell from "./NotificationBell";
 import { getSession, logout } from "../services/auth";
-import { Link } from "react-router-dom";
 import logo from "../assets/mamar-logo.svg";
-import Button from "./Button";
 
 function Header() {
   const session = getSession();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const sessionUser = session?.user;
+
+  const displayName = sessionUser?.full_name?.trim() || "User";
+
+  const roleLabel = sessionUser?.role
+    ? sessionUser.role.replace(/[_-]+/g, " ")
+    : "";
+
   return (
-    <header className="mamar-header">
-      <Link to="/" className="mamar-header-logo">
-        <img src={logo} alt="MAMAR Logo" />
+    <header className="hs-header">
+
+      {/* Logo */}
+      <Link to="/" className="hs-logo" aria-label="MAMAR home">
+        <img src={logo} alt="MAMAR" />
       </Link>
 
-      <div className="mamar-header-actions">
+      {/* Navigation */}
+      <nav
+        id="landing-nav"
+        className={`hs-nav ${menuOpen ? "open" : ""}`}
+        aria-label="Main navigation"
+      >
+        <Link
+          to="/"
+          onClick={() => setMenuOpen(false)}
+        >
+          Home
+        </Link>
+
+        <a
+          href="/#how-mamar-works"
+          onClick={() => setMenuOpen(false)}
+        >
+          How it works
+        </a>
+
+        <Link
+          to="/contractor-guide"
+          onClick={() => setMenuOpen(false)}
+        >
+          Contractor Guide
+        </Link>
+
+        <Link
+          to="/register"
+          onClick={() => setMenuOpen(false)}
+        >
+          Providers
+        </Link>
+
+        <Link
+          to="/help"
+          onClick={() => setMenuOpen(false)}
+        >
+          Help &amp; Support
+        </Link>
+      </nav>
+
+      {/* Header Actions */}
+      <div className="hs-header-actions">
+
         {session ? (
           <>
             <NotificationBell />
-            <Button to={session.user.role === "provider"
-              ? "/provider-dashboard" : "/contractor-dashboard"}>
-              Dashboard
-            </Button>
-            <Button to="/login" variant="secondary" onClick={logout}>
+
+            <Link
+              to={
+                sessionUser.role === "provider"
+                  ? "/provider-dashboard"
+                  : "/contractor-dashboard"
+              }
+              className="hs-user"
+            >
+              <span className="hs-user-avatar">
+                {displayName.charAt(0).toUpperCase()}
+              </span>
+
+              <span className="hs-user-info">
+                <strong>{displayName}</strong>
+                {roleLabel && <span>{roleLabel}</span>}
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              className="hs-btn hs-btn-light hs-signin"
+              onClick={logout}
+            >
               Log out
-            </Button>
+            </button>
           </>
         ) : (
           <>
-            <div className="hs-header-actions hs-btn">
-              <a href="#how-mamar-works">How it works</a>
-              <Link to="/contractor-guide">Contractor Guide</Link>
-              <Link to="/register">Providers</Link>
-              <Link to="/help">Help &amp; Support</Link>
-            </div>
-            <Button to="/login" variant="secondary">
+            <Link
+              to="/login"
+              className="hs-btn hs-btn-light hs-signin"
+            >
               Sign in →
-            </Button>
+            </Link>
 
-            <Button to="/register">
+            <Link
+              to="/register"
+              className="hs-btn hs-btn-primary"
+            >
               Get Started
-            </Button>
+            </Link>
           </>
         )}
+
+        {/* Mobile Menu */}
+        <button
+          type="button"
+          className="hs-menu-button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="landing-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+
       </div>
     </header>
   );
