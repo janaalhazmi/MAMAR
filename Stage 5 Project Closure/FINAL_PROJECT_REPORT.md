@@ -354,13 +354,16 @@ Although balancing university and academy responsibilities was challenging, the 
 
 I am proud of my contributions to MAMAR and the skills I developed throughout the project.
 
-Individual Retrospective – Jana Alhazmi
 
-Team Member: Jana Alhazmi
-Role: Frontend Developer
-Project: MAMAR – Temporary Traffic Control Management Platform
 
-1. My Contributions
+# Individual Retrospective – Jana Alhazmi
+
+**Project:** MAMAR – Temporary Traffic Control Management Platform  
+**Stage:** Stage 5 – Project Closure  
+**Team Member:** Jana Alhazmi  
+**Role:** Frontend Developer
+
+### 1. My Contributions and Achievements
 
 During the development of MAMAR, I was responsible for frontend development and improving the user interface and overall user experience of the platform.
 
@@ -368,7 +371,7 @@ My contributions included developing and maintaining frontend components using R
 
 In addition, I contributed to improving the application’s functionality, debugging frontend issues, and supporting integration between frontend components and backend services. I also worked on setting up and improving automated testing using Vitest, fixing failing tests, and improving test coverage to help ensure application reliability.
 
-2. Challenges I Faced
+### 2. Challenges I Faced
 
 One of the main challenges I faced was managing CSS across multiple pages and components. As the application grew, shared styles and page-specific styles sometimes conflicted, resulting in unexpected changes to layouts and elements. Resolving these issues required careful debugging and better organization of styling files.
 
@@ -378,7 +381,7 @@ Frontend and backend integration was also challenging because some frontend feat
 
 Automated testing was another important challenge. Setting up Vitest, fixing failing tests, and improving test coverage required understanding how different components and services interacted. I learned that maintaining tests alongside application changes is essential to avoid introducing new problems.
 
-3. Lessons Learned
+### 3. Lessons Learned
 
 Throughout this project, I learned the importance of writing clean, organized, and maintainable frontend code. I also understood how important it is to separate shared styles from page-specific styles to avoid conflicts and make future changes easier.
 
@@ -386,19 +389,19 @@ I gained practical experience with React, debugging, API integration, and automa
 
 Most importantly, I learned that testing should be part of the development process from the beginning rather than something left until the final stages.
 
-4. Future Improvements
+### 4. Future Improvements
 
 For future projects, I would focus on:
 
-* Planning the frontend structure more carefully before implementation.
-* Establishing clear CSS conventions to reduce styling conflicts.
-* Creating more reusable components to improve code organization and consistency.
-* Writing automated tests throughout development instead of leaving them until later stages.
-* Starting frontend and backend integration earlier to identify issues sooner.
-* Allocating more time for debugging, user testing, and UI improvements.
-* Improving communication and coordination between team members during integration.
+- Planning the frontend structure more carefully before implementation.
+- Establishing clear CSS conventions to reduce styling conflicts.
+- Creating more reusable components to improve code organization and consistency.
+- Writing automated tests throughout development instead of leaving them until later stages.
+- Starting frontend and backend integration earlier to identify issues sooner.
+- Allocating more time for debugging, user testing, and UI improvements.
+- Improving communication and coordination between team members during integration.
 
-5. Overall Reflection
+### 5. Overall Reflection
 
 Working on MAMAR was a valuable experience that helped me grow as a frontend developer and team member.
 
