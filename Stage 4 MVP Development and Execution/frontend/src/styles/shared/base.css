@@ -363,7 +363,43 @@ body {
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
 }
 
-/* =========================
-   HERO
-========================= */
+/* تنسيق روابط الهيدر في الصفحة الرئيسية */
+.mamar-header .hs-nav.landing-nav a,
+.mamar-header .hs-nav.landing-nav a:visited {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  color: #222222;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
 
+/* تغيير لون الرابط عند مرور الماوس */
+.mamar-header .hs-nav.landing-nav a:hover {
+  color: #c49a20;
+  text-decoration: none !important;
+}
+
+/* الخط الأصفر أسفل الرابط */
+.mamar-header .hs-nav.landing-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 0;
+  height: 4px;
+  border-radius: 10px;
+  background: #ffc400;
+  transition: width 0.2s ease;
+}
+
+/* إظهار الخط الأصفر عند مرور الماوس */
+.mamar-header .hs-nav.landing-nav a:hover::after {
+  width: 100%;
+}
