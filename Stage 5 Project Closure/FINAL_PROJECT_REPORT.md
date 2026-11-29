@@ -160,22 +160,6 @@ Further performance, security, scalability, and broader real-world validation ar
 
 # 2. Technical Results & Lessons Learned
 
-2. Challenges I Faced - Jana Alhazmi 
-
-During the development of MAMAR, I encountered several technical challenges, particularly in frontend development, styling organization, system integration, and automated testing.
-
-One of the main challenges was managing CSS across a large application. As the project grew, shared styles and page-specific styles sometimes conflicted, causing unexpected layout changes and styling issues across different pages. I worked on organizing CSS files by page and user role to improve maintainability and reduce style conflicts.
-
-Another challenge was debugging frontend build errors. Some CSS syntax issues, such as unclosed blocks and malformed comments, caused the application build to fail. Identifying these errors required carefully reviewing the code and tracing the problems to their source.
-
-I also faced challenges when integrating frontend components with backend APIs. Some frontend features depended on API changes made by other team members, which occasionally resulted in outdated data structures, missing functions, or unexpected behavior. This made coordination and integration testing especially important.
-
-Automated testing was another challenging area. Setting up Vitest, improving test coverage, and resolving failing tests required understanding how components interacted with services and API responses. In some cases, changes to application functionality also required updating existing test mocks to match the latest API behavior.
-
-Additionally, implementing consistent authentication and session behavior across multiple pages required careful coordination between React components and the authentication logic. Ensuring that login and logout changes were reflected across browser tabs without requiring a page refresh added another layer of complexity.
-
-These challenges helped me understand that frontend development involves more than building user interfaces. It also requires careful code organization, debugging, API coordination, testing, and maintaining consistency across the entire application.
-
 ## 2.1 Technical Implementation and System Integration
 
 This section presents the technical outcomes of the MAMAR backend development, system integrations, implementation challenges, technical lessons learned, and recommendations for future improvements.
@@ -369,6 +353,54 @@ Working on MAMAR was a valuable experience that helped me grow as a frontend dev
 Although balancing university and academy responsibilities was challenging, the project gave me practical experience in building a real-world application, solving technical problems, and collaborating with a development team.
 
 I am proud of my contributions to MAMAR and the skills I developed throughout the project.
+
+
+
+Individual Retrospective – Jana Alhazmi
+
+Team Member: Jana Alhazmi
+Role: Frontend Developer
+Project: MAMAR – Temporary Traffic Control Management Platform
+
+1. My Contributions
+
+During the development of MAMAR, I was responsible for frontend development and improving the user interface and overall user experience of the platform.
+
+My contributions included developing and maintaining frontend components using React, working on page layouts and styling, and ensuring consistency across different sections of the application. I also worked on organizing CSS files and resolving styling conflicts to maintain a consistent design throughout the platform.
+
+In addition, I contributed to improving the application’s functionality, debugging frontend issues, and supporting integration between frontend components and backend services. I also participated in setting up and improving automated testing using Vitest, fixing failing tests, and working toward better test coverage and application reliability.
+
+2. Challenges I Faced
+
+One of the main challenges I faced was managing CSS across multiple pages and components. As the application became larger, shared styles and page-specific styles sometimes conflicted, resulting in unexpected changes to layouts and elements. Resolving these issues required careful debugging and better organization of styling files.
+
+Another challenge was debugging frontend errors, especially when small syntax mistakes or changes in one component affected other parts of the application. Identifying the source of these problems required reviewing the code and testing different parts of the interface.
+
+Frontend and backend integration was also challenging because some frontend features depended on API changes and updates. This sometimes caused mismatches between the expected and actual data structures, requiring communication and adjustments to ensure that the components worked correctly.
+
+Automated testing was another important challenge. Setting up Vitest, fixing failing tests, and improving test coverage required understanding how different components and services interacted. I learned that maintaining tests alongside application changes is essential to avoid introducing new problems.
+
+3. Lessons Learned
+
+Throughout this project, I learned the importance of writing clean, organized, and maintainable frontend code. I also understood how important it is to separate shared styles from page-specific styles to avoid conflicts and make future changes easier.
+
+I gained more practical experience with React, debugging, API integration, and automated testing. I also learned that frontend development is closely connected to backend development, and that communication between team members is essential when working on integrated features.
+
+Most importantly, I learned that testing should be part of the development process from the beginning rather than something left until the end.
+
+4. What I Would Improve in the Future
+
+In future projects, I would focus on planning the frontend structure more carefully before implementation. Establishing clear CSS conventions and reusable components from the beginning would help reduce styling conflicts and improve maintainability.
+
+I would also prioritize writing tests while developing each feature instead of waiting until later stages. This would make debugging easier and help identify issues earlier.
+
+Additionally, I would improve coordination during API integration by agreeing on API structures and expected responses before connecting frontend components to backend services.
+
+5. Overall Reflection
+
+Overall, working on MAMAR was a valuable learning experience that helped me improve my technical and problem-solving skills as a frontend developer. The project gave me practical experience working with a real application, handling integration challenges, debugging complex issues, and improving software quality through automated testing.
+
+Although I faced several challenges during development, each one helped me become more confident in identifying problems and finding solutions. This experience also taught me the importance of teamwork, communication, planning, and continuous improvement when developing a software project.
 
 
 *Pending the team retrospective meeting and documented feedback — Issue #85.*
