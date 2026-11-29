@@ -26,7 +26,7 @@ function Header() {
           </>
         ) : (
           <>
-            <div className="hs-header">
+            <div className="hs-header-actions hs-btn">
               <a href="#how-mamar-works">How it works</a>
               <Link to="/contractor-guide">Contractor Guide</Link>
               <Link to="/register">Providers</Link>
