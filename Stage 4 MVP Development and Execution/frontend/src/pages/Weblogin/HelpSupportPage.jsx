@@ -734,24 +734,6 @@ function HelpSupportPage() {
             </Link>
             <p>© 2026 MAMAR. All rights reserved.</p>
           </div>
-
-          <div className="hs-footer-column">
-            <strong>Product</strong>
-            <Link to={ROUTES.home}>How it Works</Link>
-            <Link to={ROUTES.home}>Services</Link>
-          </div>
-
-          <div className="hs-footer-column">
-            <strong>For</strong>
-            <Link to={ROUTES.home}>Contractors</Link>
-            <Link to={ROUTES.home}>Field Workers</Link>
-          </div>
-
-          <div className="hs-footer-column">
-            <strong>Company</strong>
-            <Link to={ROUTES.home}>About Us</Link>
-            <Link to={ROUTES.home}>Resources</Link>
-          </div>
         </div>
       </footer>
     </div>
