@@ -62,8 +62,9 @@
 
 /* .hs-btn-primary: العنصر `hs-btn-primary` ضمن واجهة هذا الدور؛ يحدد الخلفية، ينسق الخط والألوان. */
 .hs-btn-primary {
-  background: var(--hs-amber-grad);
-  color: var(--hs-ink);
+  background: #ffcc00;
+  border: 1px solid #ffcc00;
+  color: #111111;
 }
 
 /* .hs-btn-light: العنصر `hs-btn-light` ضمن واجهة هذا الدور؛ يحدد الخلفية، ينسق الخط والألوان. */

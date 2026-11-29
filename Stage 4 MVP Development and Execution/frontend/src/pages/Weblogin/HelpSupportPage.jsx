@@ -399,7 +399,7 @@ function HelpSupportPage() {
           ) : (
             <>
               <Link to={ROUTES.login} className="hs-btn hs-btn-light hs-signin">
-                Sign in
+                Sign in →
               </Link>
               <Link to={ROUTES.signup} className="hs-btn hs-btn-primary">
                 Get Started
