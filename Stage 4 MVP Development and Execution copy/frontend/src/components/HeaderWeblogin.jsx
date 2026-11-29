@@ -2,9 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import logo from "../assets/mamar-logo.svg";
-import NotificationBell from "./NotificationBell";
-import { getSession, logout, requestSession } from "../services/auth";
-import "../styles/Weblogin/HeaderWeblogin.css"
+import { getSession, requestSession } from "../services/auth";
+import "./HeaderWeblogin.css";
 
 const DASHBOARD_ROUTES = {
   contractor: "/contractor-dashboard",
@@ -69,12 +68,6 @@ export default function HeaderWeblogin({ activePage = "" }) {
     };
   }, [refreshSession]);
 
-  const handleLogoutClick = () => {
-    logout();
-    setSession(null);
-    setMenuOpen(false);
-  };
-
   const user = session?.user || null;
   const dashboardRoute = user ? DASHBOARD_ROUTES[user.role] : null;
   const displayName = user?.full_name?.trim() || "User";
@@ -111,26 +104,14 @@ export default function HeaderWeblogin({ activePage = "" }) {
 
       <div className="weblogin-header-actions">
         {user && dashboardRoute ? (
-          <>
-            <NotificationBell />
-
-            <Link
-              to={dashboardRoute}
-              className="weblogin-header-dashboard"
-              title={roleLabel ? `${displayName} · ${roleLabel}` : displayName}
-              onClick={() => setMenuOpen(false)}
-            >
-              Dashboard
-            </Link>
-
-            <Link
-              to="/login"
-              className="weblogin-header-signin"
-              onClick={handleLogoutClick}
-            >
-              Log out
-            </Link>
-          </>
+          <Link
+            to={dashboardRoute}
+            className="weblogin-header-dashboard"
+            title={roleLabel ? `${displayName} · ${roleLabel}` : displayName}
+            onClick={() => setMenuOpen(false)}
+          >
+            Dashboard
+          </Link>
         ) : (
           <>
             <Link

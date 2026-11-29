@@ -363,65 +363,44 @@ body {
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
 }
 
-/* حاوية روابط الهيدر - نفس المسافات */
-.mamar-header .hs-nav.landing-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 2.5vw, 36px);
-}
-
 /* تنسيق روابط الهيدر في الصفحة الرئيسية */
 .mamar-header .hs-nav.landing-nav a,
 .mamar-header .hs-nav.landing-nav a:visited {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 80px;
+  height: 100%;
   padding: 0;
-  color: #252525;
-  font-family: inherit;
-  font-size: 14px;
+  color: #222222;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
   font-weight: 500;
   text-decoration: none !important;
   white-space: nowrap;
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
 
-/* لون الرابط عند مرور الماوس أو الرابط النشط */
-.mamar-header .hs-nav.landing-nav a:hover,
-.mamar-header .hs-nav.landing-nav a.is-active {
-  color: #b88900;
+/* تغيير لون الرابط عند مرور الماوس */
+.mamar-header .hs-nav.landing-nav a:hover {
+  color: #c49a20;
   text-decoration: none !important;
 }
 
-/* الخط الذهبي أسفل الرابط */
+/* الخط الأصفر أسفل الرابط */
 .mamar-header .hs-nav.landing-nav a::after {
   content: "";
   position: absolute;
   top: auto;
+  bottom: -6px;
   left: 0;
-  bottom: 15px;
   width: 0;
-  height: 2px;
-  border-radius: 0;
-  background: #d4a72c;
-  transition: width .2s ease;
+  height: 4px;
+  border-radius: 10px;
+  background: #ffc400;
+  transition: width 0.2s ease;
 }
 
-/* إظهار الخط عند مرور الماوس أو الرابط النشط */
-.mamar-header .hs-nav.landing-nav a:hover::after,
-.mamar-header .hs-nav.landing-nav a.is-active::after {
+/* إظهار الخط أسفل الرابط عند مرور الماوس */
+.mamar-header .hs-nav.landing-nav a:hover::after {
   width: 100%;
-}
-
-/* نفس التجاوب مثل الهيدر الأول */
-@media (max-width: 900px) {
-  .mamar-header .hs-nav.landing-nav {
-    gap: 14px;
-  }
-
-  .mamar-header .hs-nav.landing-nav a {
-    font-size: 12px;
-  }
 }
