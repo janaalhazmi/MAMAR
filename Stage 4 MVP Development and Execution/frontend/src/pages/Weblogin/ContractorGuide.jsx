@@ -12,7 +12,7 @@ import {
   Eye,
   ArrowRight,
 } from "lucide-react";
-import logo from "../../assets/mamar-logo.svg";
+import HeaderWeblogin from "../../components/HeaderWeblogin";
 
 const steps = [
   {
@@ -73,11 +73,7 @@ const benefits = [
 function ContractorGuide() {
   return (
     <div className="contractor-guide-page">
-      <header className="contractor-guide-header">
-        <Link to="/" className="contractor-guide-logo">
-          <img src={logo} alt="MAMAR" />
-        </Link>
-      </header>
+      <HeaderWeblogin activePage="Contractor Guide" />
 
       <main className="contractor-guide-content">
         <section className="contractor-guide-hero">

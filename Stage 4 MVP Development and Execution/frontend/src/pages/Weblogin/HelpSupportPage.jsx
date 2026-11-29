@@ -1,26 +1,11 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-
+import HeaderWeblogin from "../../components/HeaderWeblogin";
 import logo from "../../assets/mamar-logo.svg";
-import { getSession } from "../../services/auth";
-
-/* Adjust here if any of your routes are named differently */
-const ROUTES = {
-  home: "/",
-  login: "/login",
-  signup: "/signup",
-  contractorDashboard: "/contractor-dashboard",
-};
 
 const SUPPORT_EMAIL = "support@mamar.sa";
 const SUPPORT_PHONE = "+966 11 123 4567";
 const SUPPORT_HOURS = "Sun – Thu, 9:00 AM – 6:00 PM (KSA)";
-
-const NAV_LINKS = [
-  { label: "Home", to: ROUTES.home },
-  { label: "How it works", to: ROUTES.home },
-  { label: "Services", to: ROUTES.home },
-];
 
 const QUICK_HELP = [
   {
@@ -204,30 +189,16 @@ function scoreText(text, terms) {
   return terms.reduce((total, term) => total + (lower.includes(term) ? 1 : 0), 0);
 }
 
-function formatRole(role) {
-  if (!role) return "";
-
-  const label = String(role).replace(/[_-]+/g, " ");
-
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
-
 function HelpSupportPage() {
-  const sessionUser = getSession()?.user || null;
-  const isSignedIn = Boolean(sessionUser);
-  const displayName = sessionUser?.full_name?.trim() || "User";
-  const roleLabel = formatRole(sessionUser?.role);
-
   const faqRef = useRef(null);
   const contactRef = useRef(null);
 
-  const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [openFaq, setOpenFaq] = useState(null);
 
   const [form, setForm] = useState({
-    name: sessionUser?.full_name?.trim() || "",
-    email: sessionUser?.email || "",
+    name: "",
+    email: "",
     topic: "",
     message: "",
   });
@@ -330,106 +301,9 @@ function HelpSupportPage() {
     );
   }
 
-  const userChip = (
-    <>
-      <span className="hs-user-avatar">
-        {displayName.charAt(0).toUpperCase()}
-      </span>
-      <span className="hs-user-info">
-        <strong>{displayName}</strong>
-        {roleLabel && <span>{roleLabel}</span>}
-      </span>
-    </>
-  );
-
   return (
     <div className="hs-page">
-      {/* Header */}
-      <header className="hs-header">
-        <Link to={ROUTES.home} className="hs-logo" aria-label="MAMAR home">
-          <img src={logo} alt="MAMAR" />
-        </Link>
-
-        <nav
-          id="hs-nav"
-          className={`hs-nav ${menuOpen ? "open" : ""}`}
-          aria-label="Main navigation"
-        >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-
-          <Link
-            to="/contractor-guide"
-            className="hs-nav-current"
-            aria-current="page"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contractor Guide
-          </Link>
-
-          <Link
-            to="/help"
-            className="hs-nav-current"
-            aria-current="page"
-            onClick={() => setMenuOpen(false)}
-          >
-            Help &amp; Support
-          </Link>
-
-          <Link
-            to="/contact-us"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact Us
-          </Link>
-
-
-          {!isSignedIn && (
-            <Link to={ROUTES.login} className="hs-nav-signin">
-              Sign in
-            </Link>
-          )}
-        </nav>
-
-        <div className="hs-header-actions">
-          {isSignedIn ? (
-            sessionUser.role === "contractor" ? (
-              <Link to={ROUTES.contractorDashboard} className="hs-user">
-                {userChip}
-              </Link>
-            ) : (
-              <div className="hs-user">{userChip}</div>
-            )
-          ) : (
-            <>
-              <Link to={ROUTES.login} className="hs-btn hs-btn-light hs-signin">
-                Sign in →
-              </Link>
-              <Link to={ROUTES.signup} className="hs-btn hs-btn-primary">
-                Get Started
-              </Link>
-            </>
-          )}
-
-          <button
-            type="button"
-            className="hs-menu-button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="hs-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <Icon name={menuOpen ? "close" : "menu"} size={24} />
-          </button>
-        </div>
-      </header>
+      <HeaderWeblogin activePage="Help & Support" />
 
       {/* Hero + search */}
       <section className="hs-hero">
@@ -740,7 +614,7 @@ function HelpSupportPage() {
       <footer className="hs-footer">
         <div className="hs-container hs-footer-grid">
           <div className="hs-footer-brand">
-            <Link to={ROUTES.home} aria-label="MAMAR home">
+            <Link to="/" aria-label="MAMAR home">
               <img src={logo} alt="MAMAR" />
             </Link>
             <p>© 2026 MAMAR. All rights reserved.</p>

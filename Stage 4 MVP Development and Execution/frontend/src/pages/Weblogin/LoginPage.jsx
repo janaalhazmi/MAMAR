@@ -5,7 +5,7 @@ import { loginUser } from "../../services/api";
 import { logout, saveSession } from "../../services/auth";
 import Turnstile from "../../components/Turnstile";
 import { turnstileOn } from "../../services/turnstile";
-import Header from "../../components/Header";
+import HeaderWeblogin from "../../components/HeaderWeblogin";
 import Button from "../../components/Button";
 import logo from "../../assets/mamar-logo.svg";
 import "../../styles/Weblogin/Login.css";
@@ -86,7 +86,7 @@ function LoginPage() {
 
   return (
     <div className="login-page">
-      <Header />
+      <HeaderWeblogin />
 
       <main className="login-main">
         <section className="login-card">

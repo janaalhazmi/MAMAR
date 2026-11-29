@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import logo from "../../assets/mamar-logo.svg";
+import HeaderWeblogin from "../../components/HeaderWeblogin";
 import { sendPasscode } from "../../services/api";
 
 const NAME_REGEX = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
@@ -116,25 +116,7 @@ function RegisterPage() {
 
   return (
     <div className="signup-page">
-      <header className="signup-header">
-        <Link to="/" aria-label="MAMAR Home">
-          <img
-            src={logo}
-            alt="MAMAR Logo"
-            className="signup-header-logo"
-          />
-        </Link>
-
-        <nav className="signup-header-buttons">
-          <Link to="/login" className="signup-nav-btn signup-signin">
-            Sign in →
-          </Link>
-
-          <Link to="/register" className="signup-nav-btn signup-start">
-            Get Started
-          </Link>
-        </nav>
-      </header>
+      <HeaderWeblogin />
 
       <main className="signup-main">
         <section className="signup-card">

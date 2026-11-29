@@ -99,6 +99,11 @@ function storeSession(data, broadcast = true) {
 
 export function saveSession(data) {
   storeSession(data, true);
+  window.dispatchEvent(
+    new CustomEvent("mamar:session-updated", {
+      detail: getSession()?.user || null,
+    })
+  );
 }
 
 export function logout(broadcast = true) {
