@@ -213,8 +213,6 @@ function formatRole(role) {
 }
 
 function HelpSupportPage() {
-  // Signed-in visitors see their name in the header; guests (e.g. coming
-  // from the landing page) see Sign in / Get Started instead.
   const sessionUser = getSession()?.user || null;
   const isSignedIn = Boolean(sessionUser);
   const displayName = sessionUser?.full_name?.trim() || "User";
@@ -319,8 +317,6 @@ function HelpSupportPage() {
       return;
     }
 
-    // No support endpoint exists yet, so the message is prepared as an
-    // email to the support address in the visitor's mail app.
     const subject = `[${form.topic}] Support request from ${name}`;
     const body = `Name: ${name}\nEmail: ${email}\nTopic: ${form.topic}\n\n${message}`;
 
@@ -376,6 +372,13 @@ function HelpSupportPage() {
             onClick={() => setMenuOpen(false)}
           >
             Help &amp; Support
+          </Link>
+
+          <Link
+            to="/contact-us"
+            onClick={() => setMenuOpen(false)}
+          >
+            Contact Us
           </Link>
 
           {!isSignedIn && (
