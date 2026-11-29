@@ -39,6 +39,7 @@ import DataDisclaimerPage from "./pages/Weblogin/DataDisclaimerPage";
 import ProfilePage from "./pages/Contractor/ProfilePage";
 import ProviderProfilePage from "./pages/Providers/ProviderProfilePage";
 import FieldWorkerProfile from "./pages/FieldWorker/FieldWorkerProfile";
+import ContactUs from "./pages/Weblogin/ContactUs";
 
 
 function App() {
@@ -49,6 +50,7 @@ function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
       <Route path="/contractor-guide" element={<ContractorGuide />} />
+      <Route path="/contact-us" elemnt={<ContactUs/>} />
       <Route path="/providers"
              element={
                <ProtectedRoute roles={["contractor"]}>
