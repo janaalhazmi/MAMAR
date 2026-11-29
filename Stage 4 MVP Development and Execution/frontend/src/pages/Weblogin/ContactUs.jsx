@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Mail, Phone, Linkedin, MessageCircle, Send, ExternalLink } from "lucide-react";
 import logo from "../../assets/mamar-logo.svg";
-import "./ContactUs.css";
+import "../../styles/pages/ContactUs.css";
 
 const teamMembers = [
   {
