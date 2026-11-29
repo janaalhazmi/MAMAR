@@ -50,6 +50,8 @@
   align-items: center;
   justify-content: center;
   gap: clamp(20px, 3vw, 38px);
+  margin-right: auto;
+  margin-left: 100px;;
 }
 
 .contact-nav a {
