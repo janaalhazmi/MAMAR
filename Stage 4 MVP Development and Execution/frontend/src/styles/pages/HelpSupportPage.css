@@ -133,16 +133,22 @@
 }
 
 /* .hs-nav: العنصر `hs-nav` ضمن واجهة هذا الدور؛ يحدد الخلفية، يضبط استدارة الحواف، يحدد الحدود والفواصل، يتحكم بالارتفاع. */
-/* .hs-nav-current: العنصر `hs-nav-current` ضمن واجهة هذا الدور؛ يحدد الخلفية، يضبط استدارة الحواف، يحدد الحدود والفواصل، يتحكم بالارتفاع. */
-.hs-nav a.hs-nav-current::after {
+/* إخفاء الخط الأصفر افتراضيًا */
+.hs-page .hs-nav a::after {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
   bottom: -2px;
+  width: 0;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 10px;
   background: #ffbf00;
+  transition: width 0.2s ease;
+}
+
+/* إظهار المستطيل الأصفر عند مرور الماوس */
+.hs-page .hs-nav a:hover::after {
+  width: 100%;
 }
 
 /* .hs-nav-signin: العنصر `hs-nav-signin` ضمن واجهة هذا الدور؛ يضبط المظهر والمحاذاة وفق الخصائص المحددة. */
