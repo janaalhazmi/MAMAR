@@ -391,7 +391,7 @@ body {
   content: "";
   position: absolute;
   top: auto;
-  bottom: 0;
+  bottom: -6px;
   left: 0;
   width: 0;
   height: 4px;
