@@ -407,6 +407,67 @@ Although I faced technical challenges during development, the project gave me pr
 
 I am proud of my contributions to MAMAR and the technical skills I developed throughout the project.
 
+# Individual Retrospective – Shouq Alqarni
+
+**Project:** MAMAR – Temporary Traffic Control Management Platform  
+**Stage:** Stage 5 – Project Closure  
+**Team Member:** Shouq Alqarni  
+**Role:** Backend and Database Developer
+
+### 1. My Contributions and Achievements
+
+During the MAMAR project, I was responsible for developing the backend and the database using FastAPI and PostgreSQL.
+
+My main contributions included:
+- Building the backend APIs that support the contractor, provider, field worker, and admin workflows.
+- Designing the database and managing the project, quotation, payment, and field work data.
+- Implementing login, sign up with email verification, role-based access, and project-level permissions.
+- Developing the site check-in with QR code and GPS, and the traffic device verification.
+- Integrating the PayPal Sandbox payment with a PDF receipt, and connecting the payment page to the backend.
+- Connecting external services such as ArcGIS, TomTom, Open-Meteo, WhatsApp, and the AI features.
+- Writing 255 automated backend tests and running them on every pull request with GitHub Actions.
+- Preparing the API and technical documentation for the team.
+
+These contributions helped build a complete and secure backend for the MAMAR MVP.
+
+### 2. Challenges I Faced
+
+One of my biggest challenges was that the backend grew much larger than what we planned in Stage 3. Every new feature had to work with the existing workflows and permissions without breaking them.
+
+I also faced problems that only appeared after deployment, such as the weather service not working from Render and a database error during startup.
+
+Working with many external services was another challenge, because a problem in one service could affect a page, so I had to make sure the main workflow keeps working.
+
+Despite these challenges, I solved them step by step by testing, checking the deployment logs, and communicating with my teammates.
+
+### 3. Lessons Learned
+
+Throughout this project, I gained valuable experience in backend development.
+
+I improved my knowledge of FastAPI, PostgreSQL, API design, security, automated testing, and deployment.
+
+I learned the importance of testing the live system and not only the local version, and that testing with a real database finds problems that are easy to miss.
+
+Most importantly, I learned that important checks must be done on the server, not trusted from the browser.
+
+### 4. Future Improvements
+
+For future projects, I would focus on:
+
+- Using database migrations instead of changing tables when the server starts.
+- Agreeing on the API with the frontend team before building each feature.
+- Adding end-to-end tests for the main workflow of each role.
+- Using the same Python version in development, testing, and production.
+- Making smaller and more focused pull requests.
+
+### 5. Overall Reflection
+
+MAMAR was my first experience building a full backend for a real system with multiple user roles and external services.
+
+The project taught me how the different parts of a system connect, and how important security, testing, and teamwork are.
+
+I am proud of the backend I built for MAMAR and the skills I gained throughout the project.
+
 
 *Pending the team retrospective meeting and documented feedback — Issue #85.*
 
