@@ -1,8 +1,8 @@
 # MAMAR — Final Project Closure Report
 
-**Project:** MAMAR — Temporary Traffic Control Management Platform  
-**Stage:** Stage 5 — Project Closure  
-**Project Team:** Razan Kashr, Kayan Alnazari, Shouq Alqarni, Jana Alhazmi  
+**Project:** MAMAR — Temporary Traffic Control Management Platform\
+**Stage:** Stage 5 — Project Closure\
+**Project Team:** Razan Kashr, Kayan Alnazari, Shouq Alqarni, Jana Alhazmi
 
 ---
 
@@ -20,11 +20,11 @@ The Minimum Viable Product (MVP) was developed through an Agile approach, with f
 
 The project's achievements were evaluated against the SMART objectives established in the Stage 2 Project Charter.
 
-| Initial Objective | Final Outcome | Status |
-|---|---|---|
-| Develop and integrate six core MVP features: user authentication, project creation, work-zone mapping, service requests, provider selection, and project status tracking. | All six core capabilities were implemented and validated through documented MVP testing activities. | Achieved |
-| Implement a field documentation workflow allowing providers to record site information, attach photos, and update implementation status. | Field execution updates, site photo uploads, and completion documentation were implemented and verified. | Achieved |
-| Complete and test an integrated end-to-end workflow covering the project's main operational stages. | The critical workflow was validated across Contractor, Service Provider, and Field Worker roles, from project creation through completion review. | Achieved |
+| **Initial Objective**                                                                                                                                                     | **Final Outcome**                                                                                                                                 | **Status** |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Develop and integrate six core MVP features: user authentication, project creation, work-zone mapping, service requests, provider selection, and project status tracking. | All six core capabilities were implemented and validated through documented MVP testing activities.                                               | Achieved   |
+| Implement a field documentation workflow allowing providers to record site information, attach photos, and update implementation status.                                  | Field execution updates, site photo uploads, and completion documentation were implemented and verified.                                          | Achieved   |
+| Complete and test an integrated end-to-end workflow covering the project's main operational stages.                                                                       | The critical workflow was validated across Contractor, Service Provider, and Field Worker roles, from project creation through completion review. | Achieved   |
 
 The documented QA results demonstrate that the three primary SMART objectives were achieved within the tested MVP scope.
 
@@ -34,7 +34,7 @@ The final MAMAR MVP includes the following capabilities:
 
 ### User Authentication and Role-Based Access
 
-Supports designated workflows for Contractors, Service Providers, and Field Workers.
+Supports role-based authentication and authorization for Contractors, Service Providers, Field Workers, and Administrators, with access permissions aligned with their designated platform responsibilities.
 
 ### Project Creation and Management
 
@@ -42,7 +42,7 @@ Enables contractors to create projects, manage project information, and track pr
 
 ### GIS Work-Zone Mapping
 
-Allows users to define geographic work zones and manage project locations through integrated mapping functionality.
+Enables contractors to define geographic work zones through interactive ArcGIS maps. Work-zone geometry is stored in PostgreSQL and retrieved across authorized user interfaces, ensuring consistent access to project-specific spatial information. The platform also integrates geographic layers and planned traffic control device locations to support field execution and monitoring.
 
 ### Service Requests and Quotations
 
@@ -70,15 +70,15 @@ The MAMAR MVP underwent automated testing, integration validation, manual UAT, a
 
 ### Automated Testing Results
 
-| Testing Category | Result |
-|---|---|
+| **Testing Category**              | **Result** |
+| --------------------------------- | ---------- |
 | Frontend Unit and Component Tests | 806 Passed |
-| Backend Unit Tests | 15 Passed |
-| Backend Integration Tests | 240 Passed |
-| Total Automated Tests Passed | 1,061 |
-| Reported Test Failures | 0 |
-| Frontend Statement Coverage | 91.37% |
-| Backend Statement Coverage | 93% |
+| Backend Unit Tests                | 15 Passed  |
+| Backend Integration Tests         | 240 Passed |
+| Total Automated Tests Passed      | 1,061      |
+| Reported Test Failures            | 0          |
+| Frontend Statement Coverage       | 91.37%     |
+| Backend Statement Coverage        | 93%        |
 
 **Testing Notes:**
 
@@ -122,14 +122,14 @@ These defects were documented through GitHub Issues, corrected, and verified thr
 
 The MAMAR MVP was deployed using the following infrastructure:
 
-| Component | Technology |
-|---|---|
-| Frontend | React — Vercel |
-| Backend | FastAPI — Render |
-| Database | PostgreSQL — Supabase |
-| GIS Integration | ArcGIS-based Mapping |
-| Version Control | GitHub |
-| Automated Testing | Vitest and Pytest |
+| **Component**     | **Technology**        |
+| ----------------- | --------------------- |
+| Frontend          | React — Vercel        |
+| Backend           | FastAPI — Render      |
+| Database          | PostgreSQL — Supabase |
+| GIS Integration | ArcGIS Maps SDK for JavaScript and ArcGIS Online |
+| Version Control   | GitHub                |
+| Automated Testing | Vitest and Pytest     |
 
 Production verification confirmed that the deployed application was accessible and that its critical workflows operated as expected during documented testing.
 
@@ -171,36 +171,37 @@ The MAMAR backend was developed using FastAPI and integrated with a PostgreSQL d
 
 The final implementation exceeded the initial technical scope defined during Stage 3, demonstrating significant progress in system functionality, API development, database architecture, security, and automated testing.
 
-| Measure | Stage 3 Plan | Final MVP |
-|---|---:|---:|
-| REST API Endpoints | 12 | 86 |
-| API Routers | 5 | 17 |
-| Database Tables | 6 | 16 |
-| Backend Unit Tests | — | 15 |
-| Backend Integration Tests | — | 240 |
-| Total Backend Tests | — | 255 |
-| Backend Statement Coverage | — | 93% |
+| **Measure**                | **Stage 3 Plan** | **Final MVP** |
+| -------------------------- | ---------------- | ------------- |
+| REST API Endpoints         | 12               | 86            |
+| API Routers                | 5                | 17            |
+| Database Tables            | 6                | 16            |
+| Foreign Key Constraints | — | 26 |
+| Backend Unit Tests         | —                | 15            |
+| Backend Integration Tests  | —                | 240           |
+| Total Backend Tests        | —                | 255           |
+| Backend Statement Coverage | —                | 93%           |
 
 The backend is supported by extensive automated testing, achieving 93% statement coverage. Integration tests were conducted using a PostgreSQL database to improve confidence in system reliability and database operations.
 
 ### 2.1.2 Key Technical Deliverables
 
-| Area | Implementation Results |
-|---|---|
-| Backend Architecture | FastAPI-based backend supporting the platform's operational workflows through structured REST APIs and modular routing. |
-| Authentication and Security | JWT-based authentication with a 60-minute expiration period, Argon2 password hashing, role-based authorization, project-level access validation, login lockout after 10 failed attempts within 15 minutes, Cloudflare Turnstile verification, and email passcode verification during account registration. |
-| Database Management | PostgreSQL database supporting project information, user accounts, service requests, quotations, field operations, and other platform data. |
-| GIS Integration | Integration with ArcGIS feature layers to support planned traffic control device locations and geographically referenced field operations, in coordination with the project's GIS integration activities. |
-| Location-Based Field Verification | Location-based check-in within 300 meters of the project site and device verification within 50 meters of the planned device location. Verification results are stored and made available to contractors and service providers. |
-| Field Documentation | Support for JPEG, PNG, and WebP image uploads, with a maximum size of 5 MB per image and up to 10 images per upload. Images are categorized according to project execution stages: before, during, and after implementation. |
-| Traffic Information | Integration with TomTom to support traffic-related information. |
-| Weather Information | Integration with Open-Meteo through browser-based requests to provide location-based weather information. |
-| Communication and Notifications | Integration with Twilio WhatsApp and EmailJS to support platform communication and notification capabilities. |
-| Payment Integration | Integration with PayPal Sandbox to demonstrate the payment workflow in a controlled testing environment. Live financial transactions remain outside the current MVP scope. |
-| AI-Assisted Features | Integration with Anthropic Claude to support intelligent platform features using structured responses, result caching, and request rate limiting. |
-| Automated Testing | Implementation of 255 backend tests, including 15 unit tests and 240 integration tests, with automated execution through GitHub Actions. |
-| Deployment | Backend deployment through Render and frontend deployment through Vercel, the `develop` branch was used for collaborative development and feature integration throughout the project. Upon completion, the finalized MVP was merged into the `main` branch for final delivery and production deployment. |
-| System Monitoring | Integration with UptimeRobot to monitor backend availability through the `/health` endpoint. |
+| **Area**                          | **Implementation Results**                                                                                                                                                                                                                                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend Architecture              | FastAPI-based backend supporting the platform's operational workflows through structured REST APIs and modular routing.                                                                                                                                                                                    |
+| Authentication and Security       | JWT-based authentication with a 60-minute expiration period, Argon2 password hashing, role-based authorization, project-level access validation, login lockout after 10 failed attempts within 15 minutes, Cloudflare Turnstile verification, and email passcode verification during account registration. |
+| Database Management               | PostgreSQL database supporting project information, user accounts, service requests, quotations, field operations, and other platform data.                                                                                                                                                                |
+| GIS Integration | Integration of ArcGIS Maps SDK for JavaScript and ArcGIS Online to support interactive mapping, work-zone delineation, geographic layers, and planned traffic control device locations. Browser-based geolocation and backend spatial distance validation support geographically referenced field operations. Work-zone geometry and operational spatial data are stored in PostgreSQL to support consistent access across authorized user roles. |
+| Location-Based Field Verification | Location-based check-in within 300 meters of the project site and device verification within 50 meters of the planned device location. Verification results are stored and made available to contractors and service providers.                                                                            |
+| Field Documentation               | Support for JPEG, PNG, and WebP image uploads, with a maximum size of 5 MB per image and up to 10 images per upload. Images are categorized according to project execution stages: before, during, and after implementation.                                                                               |
+| Traffic Information               | Integration with TomTom to support traffic-related information.                                                                                                                                                                                                                                            |
+| Weather Information               | Integration with Open-Meteo through browser-based requests to provide location-based weather information.                                                                                                                                                                                                  |
+| Communication and Notifications   | Integration with Twilio WhatsApp and EmailJS to support platform communication and notification capabilities.                                                                                                                                                                                              |
+| Payment Integration               | Integration with PayPal Sandbox to demonstrate the payment workflow in a controlled testing environment. Live financial transactions remain outside the current MVP scope.                                                                                                                                 |
+| AI-Assisted Features              | Integration with Anthropic Claude to support intelligent platform features using structured responses, result caching, and request rate limiting.                                                                                                                                                          |
+| Automated Testing                 | Implementation of 255 backend tests, including 15 unit tests and 240 integration tests, with automated execution through GitHub Actions.                                                                                                                                                                   |
+| Deployment | Backend deployment through Render and frontend deployment through Vercel. The `develop` branch was used for collaborative development and feature integration throughout the project. Upon completion, the finalized MVP was merged into the `main` branch for final delivery and production deployment. |
+| System Monitoring                 | Integration with UptimeRobot to monitor backend availability through the `/health` endpoint.                                                                                                                                                                                                               |
 
 These technical deliverables contributed to the development of an integrated MVP supporting the operational requirements of contractors, service providers, and field workers.
 
@@ -210,17 +211,18 @@ During the development and deployment phases, several technical challenges were 
 
 The following table summarizes the major challenges, their causes, implemented resolutions, and supporting references.
 
-| Technical Challenge | Root Cause | Implemented Resolution | Supporting Evidence |
-|---|---|---|---|
-| Backend deployment failure on Render | A database deadlock occurred during a startup schema modification while an existing application instance was accessing the same database table. | A manual redeployment of the same commit successfully restored deployment. Conditional schema statements using `ADD COLUMN IF NOT EXISTS` supported repeatable execution. A dedicated migration process is recommended to reduce future database locking risks. | Render Deployment Log |
-| Weather service unavailable in production | Requests to Open-Meteo from Render's shared infrastructure were unsuccessful, despite functioning in the local development environment. | Weather requests were moved to the frontend, while the backend provides the required project location information. | PR #70, PR #71 |
-| AI response parsing failures | AI-generated responses occasionally included additional text outside the expected JSON structure, resulting in parsing errors. | Structured tool-based responses were introduced to improve output consistency. Results are cached in the `ai_results` table, with a rate limit of 40 requests per user per hour. | `core/ai.py` |
-| Loss of device verification after page refresh | The original verification endpoint calculated the distance but did not persist verification results in the database. | The `project_devices` table was introduced to store verification timestamps, positions, and distances. Contractor notifications were also incorporated into the workflow. | PR #75 |
-| Incorrect project navigation after payment | The payment return workflow did not consistently retain the identifier of the associated project. | The project identifier is retained throughout the payment workflow, allowing users to return to the corresponding project after payment capture in the sandbox environment. | PR #75 |
-| Loss of field documentation images | Selected images were uploaded only after a subsequent user action, resulting in potential data loss when leaving the page. | Images are uploaded immediately after selection. Retry functionality and warnings for pending uploads were introduced to improve reliability. | Issue #79, PR #81 |
-| Inconsistent automated test results across environments | Differences between Python versions used in CI and production contributed to inconsistent behavior and exposed a missing import. | The missing import in `schemas/workflow.py` was corrected. Standardizing Python versions across environments was identified as a future improvement. | PR #81 |
-| Merge conflicts during Stage 4 | Multiple contributors modified overlapping application components during the same development period, resulting in merge conflicts and failing frontend tests. | Conflicting changes were reviewed and reconciled while preserving relevant team contributions. Failing tests were addressed before completing the merge. | PR #81 |
-| Incorrect system availability alerts | UptimeRobot issued `HEAD` requests, while the health endpoint initially supported only `GET` requests, resulting in HTTP 405 responses. | The `/health` endpoint was updated to support both `GET` and `HEAD` requests. | `routers/health.py` |
+| **Technical Challenge**                                 | **Root Cause**                                                                                                                                                 | **Implemented Resolution**                                                                                                                                                                                                                                      | **Supporting Evidence** |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Backend deployment failure on Render                    | A database deadlock occurred during a startup schema modification while an existing application instance was accessing the same database table.                | A manual redeployment of the same commit successfully restored deployment. Conditional schema statements using `ADD COLUMN IF NOT EXISTS` supported repeatable execution. A dedicated migration process is recommended to reduce future database locking risks. | Render Deployment Log   |
+| Weather service unavailable in production               | Requests to Open-Meteo from Render's shared infrastructure were unsuccessful, despite functioning in the local development environment.                        | Weather requests were moved to the frontend, while the backend provides the required project location information.                                                                                                                                              | PR #70, PR #71          |
+| AI response parsing failures                            | AI-generated responses occasionally included additional text outside the expected JSON structure, resulting in parsing errors.                                 | Structured tool-based responses were introduced to improve output consistency. Results are cached in the `ai_results` table, with a rate limit of 40 requests per user per hour.                                                                                | `core/ai.py`            |
+| Loss of device verification after page refresh          | The original verification endpoint calculated the distance but did not persist verification results in the database.                                           | The `project_devices` table was introduced to store verification timestamps, positions, and distances. Contractor notifications were also incorporated into the workflow.                                                                                       | PR #75                  |
+| Incorrect project navigation after payment              | The payment return workflow did not consistently retain the identifier of the associated project.                                                              | The project identifier is retained throughout the payment workflow, allowing users to return to the corresponding project after payment capture in the sandbox environment.                                                                                     | PR #75                  |
+| Loss of field documentation images                      | Selected images were uploaded only after a subsequent user action, resulting in potential data loss when leaving the page.                                     | Images are uploaded immediately after selection. Retry functionality and warnings for pending uploads were introduced to improve reliability.                                                                                                                   | Issue #79, PR #81       |
+| Inconsistent automated test results across environments | Differences between Python versions used in CI and production contributed to inconsistent behavior and exposed a missing import.                               | The missing import in `schemas/workflow.py` was corrected. Standardizing Python versions across environments was identified as a future improvement.                                                                                                            | PR #81                  |
+| Merge conflicts during Stage 4                          | Multiple contributors modified overlapping application components during the same development period, resulting in merge conflicts and failing frontend tests. | Conflicting changes were reviewed and reconciled while preserving relevant team contributions. Failing tests were addressed before completing the merge.                                                                                                        | PR #81                  |
+| Incorrect system availability alerts                    | UptimeRobot issued `HEAD` requests, while the health endpoint initially supported only `GET` requests, resulting in HTTP 405 responses.                        | The `/health` endpoint was updated to support both `GET` and `HEAD` requests.                                                                                                                                                                                   | `routers/health.py`     |
+| Cross-role work-zone map persistence | Work-zone geometry needed to remain available beyond temporary browser state and be accessible across authorized user interfaces associated with the same project. | Integrated work-zone geometry with project data through React, FastAPI, and PostgreSQL, enabling persistent storage and consistent retrieval of geographic information across operational roles. | Project schema, GIS integration implementation, and manual UAT evidence. |
 
 The resolution of these challenges contributed to improved system stability, deployment reliability, data persistence, and integration consistency.
 
@@ -270,15 +272,15 @@ This emphasized the importance of establishing clear API contracts, coordinating
 
 Based on the technical outcomes and challenges encountered during development, the following improvements are recommended for future versions of MAMAR.
 
-| Recommended Improvement | Expected Benefit | Priority |
-|---|---|---|
-| Implement Alembic database migrations as a dedicated pre-deployment process. | Improve database schema management and reduce deployment-related locking risks. | High |
-| Standardize Python versions across local development, CI, and production environments. | Reduce environment-specific inconsistencies and improve reproducibility. | High |
-| Introduce automated end-to-end testing for contractor, service provider, and field worker workflows. | Identify cross-role integration issues earlier and reduce reliance on manual regression testing. | High |
-| Establish consistent API contracts before implementing new features. | Improve coordination between frontend and backend development and reduce integration-related rework. | Medium |
-| Introduce object storage for field documentation images, such as Supabase Storage. | Reduce database storage requirements and improve scalability and backup efficiency. | Medium |
-| Validate fallback and error-handling mechanisms for external service integrations. | Improve platform resilience and minimize the impact of external service interruptions. | Medium |
-| Adopt smaller and more focused pull requests throughout development. | Simplify code reviews, reduce merge conflicts, and improve integration efficiency. | Medium |
+| **Recommended Improvement**                                                                          | **Expected Benefit**                                                                                 | **Priority** |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------ |
+| Implement Alembic database migrations as a dedicated pre-deployment process.                         | Improve database schema management and reduce deployment-related locking risks.                      | High         |
+| Standardize Python versions across local development, CI, and production environments.               | Reduce environment-specific inconsistencies and improve reproducibility.                             | High         |
+| Introduce automated end-to-end testing for contractor, service provider, and field worker workflows. | Identify cross-role integration issues earlier and reduce reliance on manual regression testing.     | High         |
+| Establish consistent API contracts before implementing new features.                                 | Improve coordination between frontend and backend development and reduce integration-related rework. | Medium       |
+| Introduce object storage for field documentation images, such as Supabase Storage.                   | Reduce database storage requirements and improve scalability and backup efficiency.                  | Medium       |
+| Validate fallback and error-handling mechanisms for external service integrations.                   | Improve platform resilience and minimize the impact of external service interruptions.               | Medium       |
+| Adopt smaller and more focused pull requests throughout development.                                 | Simplify code reviews, reduce merge conflicts, and improve integration efficiency.                   | Medium       |
 
 ### 2.1.6 Technical Conclusion
 
@@ -296,11 +298,11 @@ These outcomes provide a technical foundation for the continued development of M
 
 # 3. Team Retrospective Highlights
 
-# Individual Retrospective – Razan Kashr
+## 3.1 Individual Retrospective – Razan Kashr
 
-**Project:** MAMAR – Temporary Traffic Control Management Platform  
-**Stage:** Stage 5 – Project Closure  
-**Team Member:** Razan Kashr  
+**Project:** MAMAR – Temporary Traffic Control Management Platform\
+**Stage:** Stage 5 – Project Closure\
+**Team Member:** Razan Kashr\
 **Role:** Project Manager & GIS Integration Lead
 
 ### 1. My Contributions and Achievements
@@ -362,16 +364,19 @@ Leading the project from ideation to closure allowed me to contribute beyond pro
 
 I am particularly proud of originating the MAMAR concept, leading its development, and successfully applying my professional experience and Holberton education to deliver an integrated GIS-based platform.
 
-# Individual Retrospective – Kayan Alnazari
-**Project:** MAMAR – Temporary Traffic Control Management Platform  
-**Stage:** Stage 5 – Project Closure  
-**Team Member:** Kayan Alnazari  
+## 3.2 Individual Retrospective – Kayan Alnazari
+
+**Project:** MAMAR – Temporary Traffic Control Management Platform\
+**Stage:** Stage 5 – Project Closure\
+**Team Member:** Kayan Alnazari\
 **Role:** Frontend Developer
 
 ### 1. My Contributions and Achievements
+
 During the MAMAR project, I was responsible for developing and improving several frontend features using React.
 
 My main contributions included:
+
 - Developing and improving the Provider Dashboard, Prepare Quotation, Provider Projects, and Field Worker interfaces.
 - Connecting frontend components with backend APIs to support project and quotation workflows.
 - Improving UI layouts, page consistency, and navigation between different sections.
@@ -383,6 +388,7 @@ My main contributions included:
 These contributions helped improve the functionality, usability, and overall quality of the MAMAR MVP.
 
 ### 2. Challenges I Faced
+
 One of my biggest challenges was balancing my university responsibilities with the intensive schedule of the academy. Managing university assignments, exams, project deadlines, and academy tasks at the same time required strong time management and organization.
 
 From a technical perspective, integrating frontend features with backend APIs was challenging, especially when some workflows depended on other team members' implementations.
@@ -392,6 +398,7 @@ I also faced Git merge conflicts, navigation issues, and difficulties testing wo
 Despite these challenges, I worked on prioritizing tasks, communicating with my teammates, and solving problems step by step.
 
 ### 3. Lessons Learned
+
 Throughout this project, I gained valuable technical and personal skills.
 
 I improved my knowledge of React, API integration, debugging, automated testing, and GitHub collaboration.
@@ -403,6 +410,7 @@ I also learned that clear communication and teamwork are essential when developi
 Most importantly, balancing university and academy responsibilities taught me how to manage my time, work under pressure, and stay committed to deadlines.
 
 ### 4. Future Improvements
+
 For future projects, I would focus on:
 
 - Starting frontend and backend integration earlier to identify issues before final testing.
@@ -413,17 +421,18 @@ For future projects, I would focus on:
 - Strengthening communication between team members to reduce integration delays.
 
 ### 5. Overall Reflection
+
 Working on MAMAR was a valuable experience that helped me grow as a frontend developer and team member.
 
 Although balancing university and academy responsibilities was challenging, the project gave me practical experience in building a real-world application, solving technical problems, and collaborating with a development team.
 
 I am proud of my contributions to MAMAR and the skills I developed throughout the project.
 
-# Individual Retrospective – Jana Alhazmi
+## 3.3 Individual Retrospective – Jana Alhazmi
 
-**Project:** MAMAR – Temporary Traffic Control Management Platform  
-**Stage:** Stage 5 – Project Closure  
-**Team Member:** Jana Alhazmi  
+**Project:** MAMAR – Temporary Traffic Control Management Platform\
+**Stage:** Stage 5 – Project Closure\
+**Team Member:** Jana Alhazmi\
 **Role:** Frontend Developer
 
 ### 1. My Contributions and Achievements
@@ -472,11 +481,11 @@ Although I faced technical challenges during development, the project gave me pr
 
 I am proud of my contributions to MAMAR and the technical skills I developed throughout the project.
 
-# Individual Retrospective – Shouq Alqarni
+## 3.4 Individual Retrospective – Shouq Alqarni
 
-**Project:** MAMAR – Temporary Traffic Control Management Platform  
-**Stage:** Stage 5 – Project Closure  
-**Team Member:** Shouq Alqarni  
+**Project:** MAMAR – Temporary Traffic Control Management Platform\
+**Stage:** Stage 5 – Project Closure\
+**Team Member:** Shouq Alqarni\
 **Role:** Backend and Database Developer
 
 ### 1. My Contributions and Achievements
@@ -484,6 +493,7 @@ I am proud of my contributions to MAMAR and the technical skills I developed thr
 During the MAMAR project, I was responsible for developing the backend and the database using FastAPI and PostgreSQL.
 
 My main contributions included:
+
 - Building the backend APIs that support the contractor, provider, field worker, and admin workflows.
 - Designing the database and managing the project, quotation, payment, and field work data.
 - Implementing login, sign up with email verification, role-based access, and project-level permissions.
@@ -533,6 +543,40 @@ The project taught me how the different parts of a system connect, and how impor
 
 I am proud of the backend I built for MAMAR and the skills I gained throughout the project.
 
+## 3.5 Team Retrospective Summary
+
+The team conducted a retrospective meeting as part of Stage 5 to reflect on the project outcomes, development experience, technical challenges, and opportunities for future improvement.
+
+The following consolidated findings summarize the key themes identified across the four individual retrospectives.
+
+### What Went Well
+
+- Successful delivery of the core MVP objectives.
+- Integration of frontend, backend, database, and GIS technologies into a functional platform.
+- Effective resolution of technical and integration challenges.
+- Extensive automated testing and manual user acceptance testing.
+- Successful deployment and preparation of project documentation.
+
+### Key Challenges and Resolutions
+
+- Maintaining consistent data structures across system components.
+- Integrating geographic information and ensuring persistent spatial data access across user roles.
+- Resolving frontend-backend integration issues and Git merge conflicts.
+- Addressing production environment inconsistencies and external service limitations.
+- Identifying and resolving defects through systematic testing and technical reviews.
+
+### Lessons for Future Projects
+
+- Define technical requirements, data models, and API contracts earlier.
+- Conduct incremental integration and testing throughout development.
+- Establish clear development standards and acceptance criteria.
+- Improve code maintainability through reusable components and focused pull requests.
+- Allocate sufficient time for production validation, quality assurance, and documentation.
+
+**Retrospective Status:** Completed — All four individual retrospectives documented and team retrospective meeting conducted.
+
+**Related Issue:** #85 — Stage 5 Team Retrospective.
+
 ---
 
 # 4. Future Recommendations
@@ -575,12 +619,28 @@ These recommendations provide a roadmap for transforming MAMAR from a validated 
 
 # 5. Supporting Documentation
 
-- **Project Charter:** Stage 2 — Project Charter Development.
+- **Project Repository:** [MAMAR GitHub Repository](https://github.com/janaalhazmi/MAMAR)
+- **Project Charter:** [Stage 2 — Project Charter Development](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%202%20Project%20Charter%20Development)
 - **Technical Documentation:** Stage 3 — Technical Documentation.
-- **QA Testing Report:** Stage 4 — Quality Assurance & Testing Report.
-- **Manual UAT Evidence:** Stage 4 — Testing Evidence.
-- **Issue Tracking:** MAMAR GitHub Issues.
-- **Project Management:** MAMAR GitHub Project Board.
+- **QA Testing Report:** [Stage 4 — QA Testing Report](https://github.com/janaalhazmi/MAMAR/blob/main/Stage%204%20MVP%20Development%20and%20Execution/docs/testing/QA_Testing_Report.md)
+- **Manual UAT Evidence:** [End-to-End Testing Evidence](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%204%20MVP%20Development%20and%20Execution/docs/testing/evidence/UAT-008-project-83-end-to-end)
+- **Technical Architecture:** [System Architecture, Database ERD, and Main Workflow](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%205%20Project%20Closure/Technical%20Architecture)
+- **Arabic User Guide:** [User Guide and QR Code](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%205%20Project%20Closure/User%20Guide)
+- **Issue Tracking:** [MAMAR GitHub Issues](https://github.com/janaalhazmi/MAMAR/issues)
+- **Project Management:** [MAMAR GitHub Project Board](https://github.com/users/janaalhazmi/projects/6)
+- **Deployed Application:** [MAMAR Platform](https://mammar-blush.vercel.app/)
+
+---
+
+# 6. Project Conclusion
+
+MAMAR successfully progressed from an original business concept into a functional GIS-driven software platform for temporary traffic control management.
+
+The project achieved its primary MVP objectives by integrating geospatial technology, software engineering, database management, and operational workflows within a centralized digital solution.
+
+Through five project stages, the team gained practical experience in project planning, technical implementation, system integration, quality assurance, deployment, and collaborative software development.
+
+The documented results demonstrate the platform's potential to address operational challenges in temporary traffic control management and provide a foundation for future development, scalability, and real-world adoption.
 
 ---
 
