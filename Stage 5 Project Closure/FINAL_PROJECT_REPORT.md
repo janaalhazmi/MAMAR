@@ -621,7 +621,7 @@ These recommendations provide a roadmap for transforming MAMAR from a validated 
 
 - **Project Repository:** [MAMAR GitHub Repository](https://github.com/janaalhazmi/MAMAR)
 - **Project Charter:** [Stage 2 — Project Charter Development](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%202%20Project%20Charter%20Development)
-- **Technical Documentation:** Stage 3 — Technical Documentation.
+- **Technical Documentation:** [Stage 3 — Technical Documentation](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%203%20Technical%20Documentation)
 - **QA Testing Report:** [Stage 4 — QA Testing Report](https://github.com/janaalhazmi/MAMAR/blob/main/Stage%204%20MVP%20Development%20and%20Execution/docs/testing/QA_Testing_Report.md)
 - **Manual UAT Evidence:** [End-to-End Testing Evidence](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%204%20MVP%20Development%20and%20Execution/docs/testing/evidence/UAT-008-project-83-end-to-end)
 - **Technical Architecture:** [System Architecture, Database ERD, and Main Workflow](https://github.com/janaalhazmi/MAMAR/tree/main/Stage%205%20Project%20Closure/Technical%20Architecture)
