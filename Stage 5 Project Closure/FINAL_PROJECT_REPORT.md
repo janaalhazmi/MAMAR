@@ -3,7 +3,6 @@
 **Project:** MAMAR — Temporary Traffic Control Management Platform  
 **Stage:** Stage 5 — Project Closure  
 **Project Team:** Razan Kashr, Kayan Alnazari, Shouq Alqarni, Jana Alhazmi  
-**Status:** In Progress
 
 ---
 
@@ -200,7 +199,7 @@ The backend is supported by extensive automated testing, achieving 93% statement
 | Payment Integration | Integration with PayPal Sandbox to demonstrate the payment workflow in a controlled testing environment. Live financial transactions remain outside the current MVP scope. |
 | AI-Assisted Features | Integration with Anthropic Claude to support intelligent platform features using structured responses, result caching, and request rate limiting. |
 | Automated Testing | Implementation of 255 backend tests, including 15 unit tests and 240 integration tests, with automated execution through GitHub Actions. |
-| Deployment | Backend deployment through Render and frontend deployment through Vercel, using the `develop` branch as the deployment source. |
+| Deployment | Backend deployment through Render and frontend deployment through Vercel, the `develop` branch was used for collaborative development and feature integration throughout the project. Upon completion, the finalized MVP was merged into the `main` branch for final delivery and production deployment. |
 | System Monitoring | Integration with UptimeRobot to monitor backend availability through the `/health` endpoint. |
 
 These technical deliverables contributed to the development of an integrated MVP supporting the operational requirements of contractors, service providers, and field workers.
@@ -296,6 +295,80 @@ The technical challenges encountered throughout the development process provided
 These outcomes provide a technical foundation for the continued development of MAMAR, with future improvements focusing on scalability, reliability, maintainability, and operational readiness.
 
 # 3. Team Retrospective Highlights
+
+Individual Retrospective – Razan Kashr
+Project: MAMAR – Temporary Traffic Control Management Platform
+Stage: Stage 5 – Project Closure
+Team Member: Razan Kashr
+Role: Project Manager & GIS Integration Lead
+1. My Contributions and Achievements
+During the MAMAR project, I was responsible for project management and GIS integration, from developing the original project concept to coordinating the implementation and final documentation of the MVP.
+
+# Individual Retrospective – Razan Kashr
+
+**Project:** MAMAR – Temporary Traffic Control Management Platform  
+**Stage:** Stage 5 – Project Closure  
+**Team Member:** Razan Kashr  
+**Role:** Project Manager & GIS Integration Lead
+
+### 1. My Contributions and Achievements
+
+As the originator of MAMAR and the Project Manager & GIS Integration Lead, I combined strategic leadership with hands-on technical implementation, driving the project from initial concept to deployment.
+
+My main contributions included:
+
+- Conceiving the original MAMAR idea and designing the operational workflows, requirements, and interactions for all four user roles: Contractor, Service Provider, Field Worker, and Administrator.
+- Leading project planning, scope definition, task allocation, milestone tracking, and delivery across all five project stages.
+- Preparing, organizing, and georeferencing the spatial datasets, including planned traffic control device locations.
+- Implementing ArcGIS map integration across the platform's user interfaces, ensuring consistent access to project-specific geographic information.
+- Implementing work-zone geometry persistence and retrieval through frontend, backend, and database integration.
+- Overseeing the team's deliverables, reviewing implemented features, identifying technical and functional defects, and coordinating their resolution.
+- Organizing team meetings, defining meeting agendas, preparing discussion topics, and coordinating project presentations.
+- Managing project progress, technical dependencies, and deliverables through GitHub Issues and GitHub Projects.
+- Conducting end-to-end UAT, documenting testing evidence, and evaluating the final MVP against the original project objectives.
+- Preparing the Arabic user guide, generating its QR code, and refining the final technical architecture documentation and project report.
+
+### 2. Challenges I Faced
+
+One of my biggest technical challenges was implementing a persistent, project-specific mapping system. The work zone created by the contractor needed to be stored in PostgreSQL and retrieved consistently across all authorized user interfaces, rather than remaining a temporary drawing in the browser.
+
+Another challenge was integrating ArcGIS Maps SDK with React, FastAPI, and PostgreSQL while maintaining consistency between geographic coordinates, geometry structures, project identifiers, and API responses.
+
+Preparing accurate spatial datasets and integrating planned traffic control device locations into GPS-based field verification workflows also required careful coordination between geographic data, browser geolocation, and backend spatial validation.
+
+From a system integration perspective, I faced challenges involving database schemas, API compatibility, map rendering, and cross-role data consistency. I addressed these through debugging, reviewing data flows, and validating integrated functionality.
+
+Overseeing the complete platform also required extensive end-to-end testing to identify defects that were not apparent when individual components were tested independently.
+
+### 3. Lessons Learned
+
+Throughout this project, I strengthened my technical and project management skills, particularly in:
+
+- Integrating GIS technologies into full-stack software applications.
+- Managing spatial data persistence, retrieval, and consistency across multiple user roles.
+- Connecting business requirements with technical architecture and implementation.
+- Identifying integration defects through systematic testing and technical reviews.
+- Managing software development from concept definition to deployment and project closure.
+
+Most importantly, I learned how to combine my professional GIS expertise with the software engineering skills I acquired at Holberton to build a practical solution addressing real operational challenges.
+
+### 4. Future Improvements
+
+For future projects, I would focus on:
+
+- Establishing spatial data models and API contracts earlier in the development lifecycle.
+- Expanding automated testing for geographic data persistence and cross-role access.
+- Improving spatial validation, GPS accuracy assessment, and geographic data quality.
+- Introducing continuous integration reviews and end-to-end testing throughout development.
+- Strengthening technical governance, quality assurance, and release management practices.
+
+### 5. Overall Reflection
+
+MAMAR represents my ability to transform an original business concept into a functional, multidisciplinary software solution by combining project management, GIS expertise, and software engineering.
+
+Leading the project from ideation to closure allowed me to contribute beyond project coordination by actively implementing geospatial functionality, overseeing technical quality, and ensuring alignment between the original vision and the delivered platform.
+
+I am particularly proud of originating the MAMAR concept, leading its development, and successfully applying my professional experience and Holberton education to deliver an integrated GIS-based platform.
 
 # Individual Retrospective – Kayan Alnazari
 **Project:** MAMAR – Temporary Traffic Control Management Platform  
@@ -468,14 +541,43 @@ The project taught me how the different parts of a system connect, and how impor
 
 I am proud of the backend I built for MAMAR and the skills I gained throughout the project.
 
-
-*Pending the team retrospective meeting and documented feedback — Issue #85.*
-
 ---
 
 # 4. Future Recommendations
 
-*To be finalized after reviewing the team's lessons learned and retrospective findings.*
+Based on the project outcomes, technical challenges, and completed team retrospective, the following recommendations are proposed to support the continued development of MAMAR beyond its current MVP scope.
+
+### 4.1 GIS and Spatial Capabilities
+
+- Implement real-time geographic tracking of field teams and traffic control operations.
+- Introduce advanced spatial analysis to support traffic diversion planning and work-zone assessment.
+- Enhance GPS accuracy, spatial validation, and geographic data quality.
+- Develop interactive GIS dashboards for operational monitoring and spatial decision-making.
+
+### 4.2 Platform Functionality and Business Expansion
+
+- Transition from sandbox payment integration to secure production payment processing.
+- Introduce advanced reporting and operational performance indicators.
+- Expand intelligent features to support automated recommendations and operational planning.
+- Develop a dedicated mobile application to improve accessibility for field workers.
+- Explore integration with relevant government systems and regulatory authorities.
+
+### 4.3 Technical Architecture and Scalability
+
+- Adopt structured database migration processes and scalable storage solutions.
+- Optimize application performance, API response times, and database operations.
+- Strengthen security, access control, and data protection mechanisms.
+- Improve system reliability through enhanced monitoring and external service fallback mechanisms.
+
+### 4.4 Quality Assurance and Development Practices
+
+- Expand automated end-to-end testing across all user roles.
+- Introduce dedicated testing for spatial data persistence, map retrieval, and geographic validation.
+- Establish clear API contracts and technical standards before implementation.
+- Adopt smaller pull requests, continuous code reviews, and incremental integration.
+- Conduct usability testing and pilot implementations with actual industry stakeholders.
+
+These recommendations provide a roadmap for transforming MAMAR from a validated academic MVP into a scalable, reliable, and commercially viable platform for temporary traffic control management.
 
 ---
 
@@ -490,4 +592,4 @@ I am proud of the backend I built for MAMAR and the skills I gained throughout t
 
 ---
 
-**Report Status:** Draft — Pending Team Contributions and Final Review.
+**Report Status:** Completed
