@@ -296,14 +296,6 @@ These outcomes provide a technical foundation for the continued development of M
 
 # 3. Team Retrospective Highlights
 
-Individual Retrospective – Razan Kashr
-Project: MAMAR – Temporary Traffic Control Management Platform
-Stage: Stage 5 – Project Closure
-Team Member: Razan Kashr
-Role: Project Manager & GIS Integration Lead
-1. My Contributions and Achievements
-During the MAMAR project, I was responsible for project management and GIS integration, from developing the original project concept to coordinating the implementation and final documentation of the MVP.
-
 # Individual Retrospective – Razan Kashr
 
 **Project:** MAMAR – Temporary Traffic Control Management Platform  
