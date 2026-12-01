@@ -80,7 +80,7 @@ function ContractorDashboard() {
   return (
     <ContractorShell activeKey="dashboard">
       {successMessage && (
-        <div className="quotation-action">
+        <div className="succses-massage">
           ✓ {successMessage}
         </div>
       )}
