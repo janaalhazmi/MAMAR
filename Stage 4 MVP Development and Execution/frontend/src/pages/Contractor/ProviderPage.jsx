@@ -22,6 +22,7 @@ function ProviderPage() {
   const isFromSidebar = location.state?.source === "sidebar";
   const currentProject = getCurrentProject();
   const project = getProviderPageSummary(currentProject);
+  const successMessage = location.state?.successMessage;
 
   useEffect(() => {
     if (
@@ -68,10 +69,11 @@ function ProviderPage() {
 
     try {
       await handleRequestQuotes(currentProject, selectedIds);
-      window.alert("Your project has been submitted successfully!");
-
       navigate("/contractor-dashboard", {
         replace: true,
+        state: {
+          successMessage: "Your project has been submitted successfully."
+        },
       });
     } catch (err) {
       setError(

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation} from "react-router-dom";
 import MamarMap from "../../components/MamarMap";
 import Icon from "../../components/Icons";
 import ContractorShell from "../../components/ContractorShell";
 import "../../styles/Contractor/contractor-dashboard.css"
+
+
 
 
 import {
@@ -19,6 +21,8 @@ import {
 
 function ContractorDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = location.state?.successMessage;
   const { displayName } = getDisplayUser();
 
   const [allProjects, setAllProjects] = useState([]);
@@ -75,6 +79,11 @@ function ContractorDashboard() {
 
   return (
     <ContractorShell activeKey="dashboard">
+      {successMessage && (
+        <div className="quotation-action">
+          ✓ {successMessage}
+        </div>
+      )}
       {/* Welcome */}
       <section className="cd-welcome">
         <div>
