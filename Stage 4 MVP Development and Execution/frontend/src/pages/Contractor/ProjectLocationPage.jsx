@@ -4,8 +4,11 @@ import MamarMap from "../../components/MamarMap";
 import ContractorShell from "../../components/ContractorShell";
 
 import {
+  // 985 موجوده في سطر
   applyMapSelection,
+  //  974 موجوده في سطر
   getSavedLocation,
+  // 997 موجوده في سطر
   saveProjectLocation,
 } from "../../services/Contractor/Contractor";
 

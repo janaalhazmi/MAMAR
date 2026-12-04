@@ -7,12 +7,19 @@ import ProviderReviews from "../../components/ProviderReviews";
 import { useProviderRatings } from "../../services/ratings";
 
 import {
+  // 1150 موجوده في سطر
   CITIES,
+  // 1152 موجوده في سطر
   SERVICE_FILTERS,
+  // 1160 موجوده في سطر
   filterProviders,
+  // 286 موجوده في سطر
   getCurrentProject,
+  // 1174 موجوده في سطر
   getProviderPageSummary,
+  // 766 موجوده في سطر
   handleRequestQuotes,
+  //  231 موجوده في سطر
   hasRequestedQuotes,
 } from "../../services/Contractor/Contractor";
 

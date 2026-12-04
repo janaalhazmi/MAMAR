@@ -3,7 +3,9 @@ import { Link, useSearchParams } from "react-router-dom";
 import FieldWorkerShell from "../../components/FieldWorkerShell";
 import AttendanceCard from "../../components/AttendanceCard";
 import TrafficCard from "../../components/TrafficCard";
+// 17 موجوده في سطر
 import { getSession } from "../../services/auth";
+// export const fetchFieldProjects = (token) => authed("/field-worker/projects", token);
 import { fetchFieldProjects } from "../../services/FieldWorker/FieldWorker";
 
 // Opened by scanning the site QR: /attendance?projectId=12&code=AB12CD34EF

@@ -5,14 +5,22 @@ import RateProvider from "../../components/RateProvider";
 import MamarMap from "../../components/MamarMap";
 import Icon from "../../components/Icons";
 import SafetyBadge from "../../components/SafetyBadge";
+//  23 موجوده في سطر
 import { useSafetyChecks } from "../../services/ai";
 import {
+  //  113 موجوده في سطر
   formatDate,
+  //  96 موجوده في سطر
   formatDateTime,
+  // 657 موجوده في سطر
   getCompletionData,
+  // 286 موجوده في سطر
   getCurrentProject,
+  // 820 موجوده في سطر
   handleConfirmCompletion,
+  // 824 موجوده في سطر
   handleSendChanges,
+  // 864 موجوده في سطر
   hasProjectLocation,
 } from "../../services/Contractor/Contractor";
 

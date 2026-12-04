@@ -2,14 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import FieldWorkerShell from "../../components/FieldWorkerShell";
 
 import {
+  // 15 موجوده في سطر
   fetchMyProfile,
+  // 41 موجوده في سطر
   uploadMyProfilePicture,
+  // 52 موجوده في سطر
   deleteMyProfilePicture,
 } from "../../services/Contractor/profileService";
 
 import {
+  // 3 موجوده في سطر
   getPictureUrl,
+  // 17 موجوده في سطر
   formatProfileDate,
+  // 31 موجوده في سطر
   getProfileInitial,
 } from "../../services/Contractor/profileUtils";
 

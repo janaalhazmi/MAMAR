@@ -7,10 +7,15 @@ import Button from "../../components/Button";
 import MamarMap from "../../components/MamarMap";
 
 import {
+  //  124 موجوده في سطر
   formatDateRange,
+  // 849 موجوده في سطر
   getDraftProject,
+  // 1074 موجوده في سطر
   getSelectedServiceOptions,
+  //  1100 موجوده في سطر
   handleConfirmProject,
+  //  1195 موجوده في سطر
   handleSaveDraft,
 } from "../../services/Contractor/Contractor";
 

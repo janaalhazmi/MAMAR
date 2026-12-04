@@ -3,16 +3,24 @@ import { useNavigate } from "react-router-dom";
 import ContractorShell from "../../components/ContractorShell";
 import Icon from "../../components/Icons";
 import {
+  //  32 موجوده في سطر
   SERVICE_LABELS,
+  // 393 موجوده في سطر
   fetchProjects,
+  // 113 موجوده في سطر
   formatDate,
+  //  129 موجوده في سطر
   formatPrice,
+  // 530 موجوده في سطر
   getQuotations,
+  // 811 موجوده في سطر
   handleAcceptQuotation,
+  // 804 موجوده في سطر
   handleRejectQuotation,
 } from "../../services/Contractor/Contractor";
 import "../../styles/Contractor/quotations.css";
 import Stars from "../../components/Stars";
+// 6 موجوده في سطر
 import { useProviderRatings } from "../../services/ratings";
 import AiQuoteAdvisor from "../../components/AiQuoteAdvisor";
 

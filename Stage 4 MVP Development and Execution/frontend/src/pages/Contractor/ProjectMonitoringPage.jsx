@@ -10,9 +10,13 @@ import AiDailySummary from "../../components/AiDailySummary";
 import SafetyBadge from "../../components/SafetyBadge";
 import { useSafetyChecks } from "../../services/ai";
 import {
+  // 124 موجوده في سطر
   formatDateRange,
+  // 286 موجوده في سطر
   getCurrentProject,
+  //  631 موجوده في سطر
   getMonitoringData,
+  //  864 موجوده في سطر
   hasProjectLocation,
 } from "../../services/Contractor/Contractor";
 

@@ -10,12 +10,19 @@ import "../../styles/extras.css";
 import SafetyBadge from "../../components/SafetyBadge";
 import { useSafetyChecks } from "../../services/ai";
 import {
+  // 292 موجوده في سطر
   SITE_STATUSES,
+  // 334 موجوده في سطر
   fileToDataUrl,
+  // 32 تتصدّر في سطر — الكود الحقيقي في projectFlow.js سطر 107
   formatDateRange,
+  // 237 موجوده في سطر
   getFieldExecution,
+  // 155 موجوده في سطر
   getFieldWorkerDashboard,
+  // 300 موجوده في سطر
   updateSiteStatus,
+  // 441 موجوده في سطر
   uploadSitePhotos,
 } from "../../services/FieldWorker/FieldWorker";
 

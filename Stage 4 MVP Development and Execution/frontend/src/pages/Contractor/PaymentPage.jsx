@@ -4,18 +4,28 @@ import ContractorShell from "../../components/ContractorShell";
 import { getSession } from "../../services/auth";
 import { downloadReceipt } from "../../services/api";
 import {
+  // 129 موجوده في سطر
   formatPrice,
+  // 286 موجوده في سطر
   getCurrentProject,
+  //  815 موجوده في سطر
   handleConfirmProvider,
+  //  571 موجوده في سطر
   getConfirmedQuotationId,
+  //  914 موجوده في سطر
   openProjectById,
 } from "../../services/Contractor/Contractor";
 import "../../styles/Contractor/payment.css"
 import {
+  // 57 موجوده في سطر
   clearPendingPayment,
+  //  65 موجوده في سطر
   finishPayment,
+  //  27 موجوده في سطر
   getCompletedPayment,
+  //  49 موجوده في سطر
   readPendingPayment,
+  // 33 موجوده في سطر
   startPayment,
 } from "../../services/Contractor/payments";
 

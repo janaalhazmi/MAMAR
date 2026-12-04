@@ -3,13 +3,21 @@ import { Link, useNavigate } from "react-router-dom";
 import ContractorShell from "../../components/ContractorShell";
 import Icon from "../../components/Icons";
 import {
+  // 1212 موجوده في سطر
   NEXT_STEPS,
+  // 32 موجوده في سطر
   SERVICE_LABELS,
+  // 113 موجوده في سطر
   formatDate,
+  // 124 موجوده في سطر
   formatDateRange,
+  // 129 موجوده في سطر
   formatPrice,
+  // 286 موجوده في سطر
   getCurrentProject,
+  // 557 موجوده في سطر
   getSelectedQuotation,
+  //  815 موجوده في سطر
   handleConfirmProvider,
 } from "../../services/Contractor/Contractor";
 

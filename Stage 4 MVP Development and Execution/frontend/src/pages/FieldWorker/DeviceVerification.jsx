@@ -4,11 +4,17 @@ import FieldWorkerShell from "../../components/FieldWorkerShell";
 import MamarMap from "../../components/MamarMap";
 import Icon from "../../components/Icons";
 import {
+  // 53 موجوده في سطر
   MAX_DISTANCE_METERS,
+  // 516 موجوده في سطر
   captureCurrentLocation,
+  // 77 موجوده في سطر
   distanceInMeters,
+  // 66 موجوده في سطر
   formatDistance,
+  // 481 موجوده في سطر
   getDevice,
+  // 576 موجوده في سطر
   saveDeviceVerification,
 } from "../../services/FieldWorker/FieldWorker";
 
