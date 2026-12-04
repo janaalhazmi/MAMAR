@@ -13,7 +13,6 @@ const NAV = [
   { key: "dashboard", path: "/contractor-dashboard", icon: "dashboard", label: "Dashboard" },
   { key: "projects", path: "/my-projects", icon: "projects", label: "My Projects" },
   { key: "create", path: "/create-project", icon: "create", label: "Create Project" },
-  { key: "providers", path: "/providers", icon: "providers", label: "Providers" },
   { key: "quotations", path: "/quotations", icon: "quotations", label: "Quotations" },
 ];
 
