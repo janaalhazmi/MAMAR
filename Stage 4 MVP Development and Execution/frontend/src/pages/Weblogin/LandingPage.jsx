@@ -131,7 +131,8 @@ function LandingPage() {
           <p className="story-section-p"> 
             Every road project starts with a plan, but bringing that plan to life shouldn’t be complicated.
             MAMAR was created to make temporary traffic control easier by bringing contractors and service providers together in one place. From planning work zones to requesting services and managing projects, MAMAR makes every step simpler, clearer, and more connected.
-            Because better roads start with better coordination. </p>
+            <strong> Because better roads start with better coordination.</strong> 
+          </p>
         </section>
 
         {/* How MAMAR Works */}
