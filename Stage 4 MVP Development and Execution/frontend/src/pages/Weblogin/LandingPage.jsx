@@ -1,13 +1,59 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Button from "../../components/Button";
-
 import hero from "../../assets/hero.jpg";
-
 import tcm from "../../assets/provider-tcm.jpg";
 import safetyArabia from "../../assets/provider-safety-arabia.jpg";
 import shawahid from "../../assets/provider-shawahid.jpg";
 import safetyTriangle from "../../assets/provider-safety-triangle.jpg";
+import {
+  HardHat,
+  Code2,
+  MapPinned,
+  Workflow,
+  Linkedin,
+  Github
+} from "lucide-react";
+
+
+
+const teamMembers = [
+
+  {
+    name: "Razan Kashr",
+    role: "Project Manager",
+    icon: HardHat,
+    linkedin: "https://www.linkedin.com/in/razan-ku?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    github: "https://github.com/razanalk"
+
+  },
+  {
+
+    name: "Kayan Alnazari",
+    role: "Frontend Developer",
+    icon: Code2,
+    linkedin: "https://www.linkedin.com/in/kayan-a-3951092b1?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    github: "https://github.com/kayanabdullah00-eng"
+
+  },
+  {
+    name: "Shouq Alqarni",
+    role: "Backend Developer",
+    icon: MapPinned,
+    linkedin: "https://www.linkedin.com/in/strewili?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    github: "https://github.com/strewili"
+
+  },
+  {
+
+    name: "Jana Alhazmi",
+    role: "Frontend Developer",
+    icon: Workflow,
+    linkedin: "https://www.linkedin.com/in/jana-alhazmi-29a94537a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    github: "https://github.com/janaalhazmi"
+  }
+
+];
 
 const steps = [
   {
@@ -189,6 +235,42 @@ function LandingPage() {
             ))}
           </div>
         </section>
+<section className="team-section">
+  <div className="team-heading">
+    <span className="team-label">OUR TEAM</span>
+    <h2>Meet the Minds Behind <span>MAMAR</span></h2>
+    <p>Four minds, one vision, building smarter solutions for better roads.</p>
+  </div>
+  <div className="team-grid">
+    {teamMembers.map((member, index) => {
+      const MemberIcon = member.icon;
+      return (
+        <div className="team-card" key={member.name}>
+          <div className="team-card-icon">
+            <span className="team-number">0{index + 1}</span>
+            <MemberIcon size={65} strokeWidth={1.5} />
+          </div>
+          <div className="team-card-info">
+            <h3>{member.name}</h3>
+            <p>{member.role}</p>
+            <div className="team-socials">
+              <a href={member.linkedin} aria-label="LinkedIn">
+                <Linkedin size={18} />
+                LinkedIn
+              </a>
+              <a href={member.github} aria-label="GitHub">
+                <Github size={18} />
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+        
 
        {/* Why MAMAR */}
 <section className="why-section">
