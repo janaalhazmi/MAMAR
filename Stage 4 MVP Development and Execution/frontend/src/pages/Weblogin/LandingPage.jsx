@@ -21,7 +21,7 @@ const teamMembers = [
 
   {
     name: "Razan Kashr",
-    role: "Project Manager",
+    role: "Project Manager & GIS Integration Lead",
     icon: HardHat,
     linkedin: "https://www.linkedin.com/in/razan-ku?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     github: "https://github.com/razanalk"
@@ -47,7 +47,7 @@ const teamMembers = [
   {
 
     name: "Jana Alhazmi",
-    role: "Frontend Developer",
+    role: "Frontend Developer & UI/UX Integration",
     icon: Workflow,
     linkedin: "https://www.linkedin.com/in/jana-alhazmi-29a94537a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     github: "https://github.com/janaalhazmi"
