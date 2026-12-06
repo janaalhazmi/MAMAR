@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import HeaderWeblogin from "../../components/HeaderWeblogin";
 import logo from "../../assets/mamar-logo.svg";
 
-const SUPPORT_EMAIL = "support@mamar.sa";
+const SUPPORT_EMAIL = "mamarcontactus@gmail.com";
 const SUPPORT_PHONE = "+966 11 123 4567";
 const SUPPORT_HOURS = "Sun – Thu, 9:00 AM – 6:00 PM (KSA)";
 
