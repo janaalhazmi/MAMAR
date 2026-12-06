@@ -10,10 +10,10 @@ import {
   HardHat,
   Code2,
   MapPinned,
-  Workflow,
-  Linkedin,
-  Github
+  Workflow
 } from "lucide-react";
+
+import { Linkedin, Github } from "lucide-brands";
 
 
 
