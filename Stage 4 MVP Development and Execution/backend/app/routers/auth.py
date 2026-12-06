@@ -20,10 +20,12 @@ from app.db.database import get_db
 from app.models import EmailPasscode, Provider, User
 from app.models.user import password_hasher
 from app.schemas.auth import (
+    ForgotPasswordRequest,
     LoginRequest,
     LoginResponse,
     MessageResponse,
     RegisterRequest,
+    ResetPasswordRequest,
     SendPasscodeRequest,
     UserResponse,
 )
@@ -64,6 +66,17 @@ SEND_PASSCODE_ERRORS = {
     429: {"model": ErrorResponse, "description": "A passcode was sent less than a minute ago"},
     502: {"model": ErrorResponse, "description": "The email could not be sent"},
 }
+FORGOT_PASSWORD_ERRORS = {
+    422: {"model": ErrorResponse, "description": "The email is missing or not valid"},
+    502: {"model": ErrorResponse, "description": "The email could not be sent"},
+}
+RESET_PASSWORD_ERRORS = {
+    400: {"model": ErrorResponse, "description": "The passcode is wrong or has expired"},
+    422: {"model": ErrorResponse, "description": "A field is missing or not valid"},
+    429: {"model": ErrorResponse, "description": "Too many wrong passcodes, a new passcode is needed"},
+}
+# The same answer for a registered and an unknown email, so the API does not tell which emails have accounts.
+FORGOT_PASSWORD_MESSAGE = "If this email has an account, a passcode was sent to it"
 
 
 def company_domain(website: str | None) -> str | None:
@@ -268,6 +281,56 @@ def change_password(
     db.commit()
 
     return {"message": "Password changed successfully"}
+
+
+@router.post("/forgot-password", response_model=MessageResponse, responses=FORGOT_PASSWORD_ERRORS)
+def forgot_password(data: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    # Sends a 6-digit passcode to the email of an account that forgot its password.
+    # It uses the same passcode table as sign up: a registered email never has a sign-up passcode,
+    # because /auth/send-passcode refuses registered emails.
+    user = db.scalar(select(User).where(User.email == data.email))
+    if user is None or not user.is_active:
+        return {"message": FORGOT_PASSWORD_MESSAGE}
+    now = datetime.now(timezone.utc)
+    row = db.get(EmailPasscode, data.email)
+    if row is not None and now < row.sent_at + timedelta(seconds=RESEND_SECONDS):
+        # A passcode was sent less than a minute ago: keep it, and give the same answer.
+        return {"message": FORGOT_PASSWORD_MESSAGE}
+    if row is None:
+        row = EmailPasscode(email=data.email)
+        db.add(row)
+    passcode = f"{secrets.randbelow(1_000_000):06d}"
+    row.passcode_hash = password_hasher.hash(passcode)
+    row.expires_at = now + timedelta(minutes=PASSCODE_MINUTES)
+    row.sent_at = now
+    row.attempts = 0
+    db.commit()
+    try:
+        send_passcode(data.email, passcode)
+    except Exception as error:
+        logger.exception("Could not send the reset passcode to %s", data.email)
+        row.sent_at = now - timedelta(seconds=RESEND_SECONDS)
+        db.commit()
+        raise HTTPException(status_code=502, detail="Could not send the email, try again later") from error
+    return {"message": FORGOT_PASSWORD_MESSAGE}
+
+
+@router.post("/reset-password", response_model=MessageResponse, responses=RESET_PASSWORD_ERRORS)
+def reset_password(data: ResetPasswordRequest, db: Session = Depends(get_db)):
+    # Sets a new password with the passcode from /auth/forgot-password. It does not need a token.
+    check_human(data.turnstile_token)
+    row = check_passcode(db, data.email, data.passcode)
+    user = db.scalar(select(User).where(User.email == data.email))
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=400, detail="Passcode is wrong")
+    user.set_password(data.new_password)
+    # The passcode is used once.
+    db.delete(row)
+    log_activity(db, user, "reset_password", f"{user.email} reset the password")
+    db.commit()
+    # The old wrong tries do not block the new password.
+    clear_failed_logins(data.email)
+    return {"message": "Password reset successfully"}
 
 @router.post("/me/avatar", response_model=UserResponse)
 async def upload_avatar(

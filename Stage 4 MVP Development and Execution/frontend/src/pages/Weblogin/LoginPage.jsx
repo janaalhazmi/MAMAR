@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-
+// 113 موجوده في سطر
 import { loginUser } from "../../services/api";
+// 100 , 109 موجوده في سطر
 import { logout, saveSession } from "../../services/auth";
 import Turnstile from "../../components/Turnstile";
 import { turnstileOn } from "../../services/turnstile";
@@ -138,9 +139,9 @@ function LoginPage() {
                   Password
                 </label>
 
-                <a href="#forgot-password">
+                <Link to="/forgot-password">
                   Forgot?
-                </a>
+                </Link>
               </div>
 
               <div className="password-input">

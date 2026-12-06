@@ -170,3 +170,38 @@ class UpdateProfileRequest(BaseModel):
 class ChangePasswordRequest(BaseModel):
     current_password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
     new_password: Annotated[str, StringConstraints(min_length=6, max_length=128)]
+
+
+class ForgotPasswordRequest(SendPasscodeRequest):
+    # The JSON body of POST /auth/forgot-password: the email of the account that forgot its password.
+    pass
+
+
+class ResetPasswordRequest(BaseModel):
+    # The JSON body of POST /auth/reset-password: the passcode from the email and the new password.
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [{"email": "sara@example.com", "passcode": "042917", "new_password": "NewStrongPass123!"}]
+        }
+    )
+
+    # Lowercase without spaces, the same way register saves it.
+    email: Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, max_length=255)]
+    passcode: Annotated[str, StringConstraints(strip_whitespace=True)]
+    new_password: Annotated[str, StringConstraints(min_length=6, max_length=128)]
+    # The Cloudflare Turnstile token from the page (needed only when TURNSTILE_SECRET_KEY is set).
+    turnstile_token: Annotated[str, StringConstraints(max_length=2048)] | None = None
+
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, email: str) -> str:
+        if not EMAIL_PATTERN.fullmatch(email):
+            raise ValueError("value is not a valid email address")
+        return email
+
+    @field_validator("passcode")
+    @classmethod
+    def check_passcode(cls, passcode: str) -> str:
+        if not is_passcode(passcode):
+            raise ValueError("the passcode has 6 digits")
+        return passcode

@@ -8,6 +8,7 @@ import AdminPage from "./pages/Admin/AdminPage";
 
 import LandingPage from "./pages/Weblogin/LandingPage";
 import LoginPage from "./pages/Weblogin/LoginPage";
+import ForgotPasswordPage from "./pages/Weblogin/ForgotPasswordPage";
 import RegisterPage from "./pages/Weblogin/RegisterPage";
 import RegisterVerificationPage from "./pages/Weblogin/RegisterVerificationPage";
 import WorkerVerificationPage from "./pages/Weblogin/WorkerVerificationPage";
@@ -47,6 +48,7 @@ function App() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
       <Route path="/contractor-guide" element={<ContractorGuide />} />

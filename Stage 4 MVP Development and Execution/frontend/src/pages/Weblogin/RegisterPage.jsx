@@ -2,25 +2,16 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import HeaderWeblogin from "../../components/HeaderWeblogin";
+// 82 موجوده في سطر
 import { sendPasscode } from "../../services/api";
+import { isStrongPassword, PASSWORD_MESSAGE } from "../../services/passwordRules";
 
 const NAME_REGEX = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
 
-const PASSWORD_MESSAGE =
-  "Password must contain at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character.";
 
 const NAME_MESSAGE =
   "Please enter a valid full name using English letters only.";
 
-function isStrongPassword(value) {
-  return (
-    value.length >= 8 &&
-    /[A-Z]/.test(value) &&
-    /[a-z]/.test(value) &&
-    /[0-9]/.test(value) &&
-    /[^A-Za-z0-9]/.test(value)
-  );
-}
 
 function RegisterPage() {
   const navigate = useNavigate();

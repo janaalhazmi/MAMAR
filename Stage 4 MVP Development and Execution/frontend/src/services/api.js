@@ -8,7 +8,7 @@ export const asJson = (body) => JSON.stringify(body);
 
 // Needed to build relative image URLs like /photos/abc
 export { API_BASE_URL };
-
+// هنا يجي التوكن
 async function request(path, options = {}) {
   let response;
 
@@ -40,7 +40,9 @@ async function request(path, options = {}) {
       message =
         path === "/auth/send-passcode"
           ? "Please wait 60 seconds before requesting another code."
-          : "Too many attempts. Please try again later.";
+          : path === "/auth/reset-password"
+            ? "Too many wrong passcodes. Please request a new code."
+            : "Too many attempts. Please try again later.";
     } else if (isAuth && response.status === 502) {
       message = "The verification email could not be sent. Please try again.";
     }
@@ -78,13 +80,13 @@ export function authed(path, accessToken, options = {}) {
 export function testBackendConnection() {
   return request("/health");
 }
-
+// الفنكشن هذا يرسل الايميل عشان يرسل كود التحقق
 export function sendPasscode(email) {
   return post("/auth/send-passcode", {
     email: email.trim().toLowerCase(),
   });
 }
-
+// ها الفنكشن يرسل الكود عشان يسوي حساب جديد
 export function registerUser(user, passcode, turnstileToken) {
   const payload = {
     full_name: user.full_name.trim(),
@@ -104,6 +106,7 @@ export function getCurrentUser(accessToken) {
   // Checks the saved login token with the backend (GET /auth/me).
   return request("/auth/me", {
     headers: {
+      // The backend expects the token in the Authorization header, not in a cookie.
       Authorization: `Bearer ${accessToken}`,
     },
   });
@@ -118,13 +121,31 @@ export function loginUser(email, password, turnstileToken) {
   });
 }
 
+// Forgot password, step 1: the server emails a 6-digit passcode when the email has an account.
+// The answer is the same for an unknown email, so the page cannot tell which emails have accounts.
+export function requestPasswordReset(email) {
+  return post("/auth/forgot-password", {
+    email: email.trim().toLowerCase(),
+  });
+}
+
+// Forgot password, step 2: the passcode from the email and the new password. No login token needed.
+export function resetPassword(email, passcode, newPassword, turnstileToken) {
+  return post("/auth/reset-password", {
+    email: email.trim().toLowerCase(),
+    passcode: String(passcode).trim(),
+    new_password: newPassword,
+    ...(turnstileToken ? { turnstile_token: turnstileToken } : {}),
+  });
+}
+
 /* ---------- Projects ---------- */
 
 export function getProjects(accessToken, projectStatus) {
   const query = projectStatus ? `?project_status=${encodeURIComponent(projectStatus)}` : "";
   return authed(`/projects${query}`, accessToken);
 }
-
+// هذي الفنكشن ترسل المشروع الجديد عشان ينحفظ في الداتا بيس
 export function createProject(accessToken, project) {
   return authed("/projects", accessToken, {
     method: "POST",
@@ -145,7 +166,7 @@ export function fetchProject(accessToken, projectId) {
   return authed(`/projects/${projectId}`, accessToken);
 }
 
-/* ---------- Legacy names (kept in case other files still import them) ---------- */
+
 
 // contractor
 export const createRequest = (t, projectId, body) =>
