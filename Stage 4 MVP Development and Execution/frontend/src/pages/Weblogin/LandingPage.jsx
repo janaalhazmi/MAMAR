@@ -235,42 +235,60 @@ function LandingPage() {
             ))}
           </div>
         </section>
+
+{/* Team Section */}
+
 <section className="team-section">
   <div className="team-heading">
     <span className="team-label">OUR TEAM</span>
-    <h2>Meet the Minds Behind <span>MAMAR</span></h2>
-    <p>Four minds, one vision, building smarter solutions for better roads.</p>
+    <h2>
+      Meet the Minds Behind <span>MAMAR</span>
+    </h2>
+    <p>
+      Four minds, one vision, building smarter solutions for better roads.
+    </p>
   </div>
   <div className="team-grid">
-    {teamMembers.map((member, index) => {
+    {teamMembers.map((member) => {
       const MemberIcon = member.icon;
       return (
-        <div className="team-card" key={member.name}>
+        <article className="team-card" key={member.name}>
+          {/* Circle Icon */}
           <div className="team-card-icon">
-            <span className="team-number">0{index + 1}</span>
-            <MemberIcon size={65} strokeWidth={1.5} />
+            <MemberIcon />
           </div>
+          {/* Member Information */}
           <div className="team-card-info">
             <h3>{member.name}</h3>
             <p>{member.role}</p>
+            {/* Social Links */}
             <div className="team-socials">
-              <a href={member.linkedin} aria-label="LinkedIn">
-                <Linkedin size={18} />
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} LinkedIn`}
+              >
+                <Linkedin />
                 LinkedIn
               </a>
-              <a href={member.github} aria-label="GitHub">
-                <Github size={18} />
+
+              <a
+                href={member.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} GitHub`}
+              >
+                <Github />
                 GitHub
               </a>
             </div>
           </div>
-        </div>
+        </article>
       );
     })}
   </div>
 </section>
-
-        
 
        {/* Why MAMAR */}
 <section className="why-section">
