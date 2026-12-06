@@ -171,14 +171,9 @@ function LandingPage() {
 
         <section className="story-section">
           <h1 className="story-section-h1">
-            <span className="story-title-text">The Idea Behind</span>
+            <span className="story-title-text">The Vision Behind</span>
             <span className="story-title-highlight">MAMAR</span>
           </h1>
-<section className="story-section">
-  <h1 className="story-section-h1">
-    <span className="story-title-text">The Vision Behind</span>
-    <span className="story-title-highlight">MAMAR</span>
-  </h1>
 
   <p className="story-section-p">
     MAMAR was developed to address the fragmented and often
