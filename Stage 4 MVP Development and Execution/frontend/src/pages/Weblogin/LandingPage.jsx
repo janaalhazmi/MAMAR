@@ -123,9 +123,9 @@ function LandingPage() {
           </div>
         </section>
 
-        <section className="how-title">
-          <h1 className="how-title-text">Better Connections. Smarter Roads.</h1>
-          <p className="how-title-sub"> 
+        <section className="story-section">
+          <h1 className="story-section-h1">Better Connections. Smarter Roads.</h1>
+          <p className="story-section-p"> 
             Every road project starts with a plan, but bringing that plan to life shouldn’t be complicated.
             MAMAR was created to make temporary traffic control easier by bringing contractors and service providers together in one place. From planning work zones to requesting services and managing projects, MAMAR makes every step simpler, clearer, and more connected.
             Because better roads start with better coordination. </p>
