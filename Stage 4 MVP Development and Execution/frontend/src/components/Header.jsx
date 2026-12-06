@@ -58,7 +58,7 @@ function Header() {
         ) : (
           <>
             <Button to="/login" variant="secondary">
-              Sign in →
+              Sign in 
             </Button>
 
             <Button to="/register">
