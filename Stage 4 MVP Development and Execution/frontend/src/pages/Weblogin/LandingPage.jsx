@@ -315,7 +315,7 @@ function LandingPage() {
           </div>
 
           <Button to="/register">
-            Start a Project →
+            Start a Project 
           </Button>
         </section>
 
