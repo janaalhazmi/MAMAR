@@ -277,16 +277,26 @@ function HelpSupportPage() {
     const name = form.name.trim();
     const email = form.email.trim();
     const message = form.message.trim();
-
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    
     if (!name || !email || !form.topic || !message) {
-      setFormError("Please fill in all fields before sending.");
-      return;
-    }
-
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setFormError("Please enter a valid email address.");
-      return;
-    }
+    setFormError("Please fill in all fields before sending.");
+    return;
+  }
+  // Email validation
+  if (!emailRegex.test(email)) {
+    setFormError("Please enter a valid email address.");
+    return;
+  }
+  // Message length validation
+  if (message.length < 25) {
+    setFormError("Your message must contain at least 25 characters.");
+    return;
+  }
+  if (message.length > 250) {
+    setFormError("Your message cannot exceed 250 characters.");
+    return;
+  }
 
     const subject = `[${form.topic}] Support request from ${name}`;
     const body = `Name: ${name}\nEmail: ${email}\nTopic: ${form.topic}\n\n${message}`;
