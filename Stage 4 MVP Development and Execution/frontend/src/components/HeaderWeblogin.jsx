@@ -138,7 +138,7 @@ export default function HeaderWeblogin({ activePage = "" }) {
               className="weblogin-header-signin"
               onClick={() => setMenuOpen(false)}
             >
-              Sign in →
+              Sign in 
             </Link>
             <Link
               to="/register"
