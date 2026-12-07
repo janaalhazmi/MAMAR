@@ -155,15 +155,15 @@ function LandingPage() {
             </h1>
 
             <div className="hero-actions">
-              <Button to="/register">
-                Start a Project →
+              <Button to="/register" className="hero-btn">
+                Start a Project <span className="hero-btn-arrow" aria-hidden="true">→</span>
               </Button>
 
               <a
                 href="#how-mamar-works"
-                className="outline-btn"
+                className="outline-btn hero-btn"
               >
-                Explore MAMAR →
+                Explore MAMAR <span className="hero-btn-arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </div>

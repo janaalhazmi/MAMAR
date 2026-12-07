@@ -69,6 +69,81 @@
   color: #6b7280;
 }
 
+/* Hero buttons */
+ 
+.hero-actions .hero-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hero-actions .mamar-btn-primary.hero-btn {
+  box-shadow: 0 6px 18px rgba(255, 204, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.hero-actions .mamar-btn-primary.hero-btn:hover {
+  background: #ffd21f;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* On the photo a frosted white reads better than plain white with grey text. */
+.hero-actions .outline-btn.hero-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.hero-actions .outline-btn.hero-btn:hover {
+  background: #ffffff;
+  border-color: #ffcc00;
+  color: #111111;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.hero-actions .hero-btn:active {
+  transform: translateY(0);
+}
+
+.hero-actions .hero-btn:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 3px;
+}
+
+/* The arrow moves a little to the right on hover. */
+.hero-btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.hero-btn:hover .hero-btn-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .hero-btn,
+  .hero-btn-arrow {
+    transition: none;
+  }
+
+  .hero-actions .hero-btn:hover,
+  .hero-btn:hover .hero-btn-arrow {
+    transform: none;
+  }
+}
+
 .sign-in:hover {
   opacity: 0.85;
 }
